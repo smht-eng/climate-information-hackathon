@@ -89,5 +89,18 @@ tts:
   voice: my-MM-NilarNeural   # or my-MM-ThihaNeural
   format: audio-24khz-48kbitrate-mono-mp3
 
+# Supabase: research library, uploads and editor logins. The URL and the
+# publishable key are public by design (they ship in the browser). The
+# secret/service-role key must ONLY be a GitHub secret: SUPABASE_SECRET_KEY.
+supabase:
+  url: https://kmdnpigzdgyqzmubjgkd.supabase.co
+  publishable_key: sb_publishable_t1ZN2vOZJjM3EFBqbXMaWQ_IlkBmbKL
+
+library:
+  max_mb: 20
+  topics: [Floods, Heat and drought, Landslides, Forests and land use, Air quality and fires, Water and rivers, Agriculture and food, Health, Energy, Policy and governance, Other]
+  regions: [Kachin, Sagaing, Shan, Kayah (Karenni), Kayin, Chin, Rakhine, Mon, Tanintharyi, Magway, Mandalay, Bago, Yangon, Ayeyarwady, Naypyitaw, All Myanmar, Mekong region, Other]
+  languages: { my: မြန်မာ / Burmese, en: English, other: Other }
+
 # Number of recent bulletins the offline service worker keeps.
 offline_cache_days: 7

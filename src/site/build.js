@@ -4,7 +4,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync, copyFileSync, existsSync, rmSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL, fileURLToPath } from "node:url";
-import { loadConfig, rootPath } from "../lib/config.js";
+import { loadConfig, rootPath, readJsonIfExists } from "../lib/config.js";
 import { LABELS } from "../writer/phrases.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -255,13 +255,123 @@ function aboutBody(project, config) {
 </div>`;
 }
 
-const LIBRARY_BODY = `<h1><span lang="my">သုတေသန စာကြည့်တိုက်</span> · <span lang="en">Research library</span></h1>
-<div class="card" lang="en"><p>The library of verified climate research and reports on Myanmar is being set up. Uploaded reports will appear here only after an editor has checked them.</p></div>
-<div class="card" lang="my"><p>မြန်မာနိုင်ငံ ရာသီဥတုဆိုင်ရာ စစ်ဆေးပြီး သုတေသနနှင့် အစီရင်ခံစာများ စာကြည့်တိုက်ကို ပြင်ဆင်နေဆဲ ဖြစ်ပါသည်။ တင်ထားသော အစီရင်ခံစာများကို အယ်ဒီတာ စစ်ဆေးပြီးမှသာ ဤနေရာတွင် ပြသပါမည်။</p></div>`;
+const options = (list, label) => `<option value="">${esc(label)}</option>` + list.map((x) => `<option value="${esc(x)}">${esc(x)}</option>`).join("");
+const langOptions = (langs, label) => `<option value="">${esc(label)}</option>` + Object.entries(langs).map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join("");
+const fmtMb = (bytes) => (bytes ? `${(bytes / 1048576).toFixed(1)} MB` : "");
 
-const UPLOAD_BODY = `<h1><span lang="my">အစီရင်ခံစာ တင်ရန်</span> · <span lang="en">Upload a report</span></h1>
-<div class="card" lang="en"><p>Report uploads are not open yet. When they open, you will be able to share PDF research and reports (up to 20 MB) on climate and environment in Myanmar. Nothing is published until an editor verifies it, and your contact details will be optional.</p></div>
-<div class="card" lang="my"><p>အစီရင်ခံစာ တင်ခြင်းကို မဖွင့်ရသေးပါ။ ဖွင့်သည့်အခါ မြန်မာနိုင်ငံ ရာသီဥတုနှင့် သဘာဝပတ်ဝန်းကျင်ဆိုင်ရာ PDF သုတေသနနှင့် အစီရင်ခံစာများ (၂၀ MB အထိ) မျှဝေနိုင်ပါမည်။ အယ်ဒီတာ စစ်ဆေးပြီးမှသာ ထုတ်ပြန်မည်ဖြစ်ပြီး ဆက်သွယ်ရန် အချက်အလက် ပေးရန် မလိုအပ်ပါ။</p></div>`;
+export function libraryBody(project, items) {
+  const lib = project.library;
+  const pdfUrl = (p) => `${project.supabase.url}/storage/v1/object/public/${p}`;
+  const years = [...new Set(items.map((i) => i.year))].sort((a, b) => b - a);
+  const list = items.map((i) => `<li class="card lib-item" data-topic="${esc(i.topic ?? "")}" data-region="${esc(i.region ?? "")}" data-language="${esc(i.language)}" data-year="${esc(i.year)}">
+<p class="short">${esc(i.title)}</p>
+<p class="meta">${esc(i.author_org)} · ${esc(i.year)} · ${esc(lib.languages[i.language] ?? i.language)}${i.topic ? ` · ${esc(i.topic)}` : ""}${i.region ? ` · ${esc(i.region)}` : ""}</p>
+<p>${esc(i.description)}</p>
+<p><a href="${esc(pdfUrl(i.published_path))}" rel="noopener">PDF ${esc(fmtMb(i.file_size))}</a>${i.source_url ? ` · <a href="${esc(i.source_url)}" rel="noopener">Original source / မူရင်း</a>` : ""} · <span class="badge edited">Verified by an editor / အယ်ဒီတာ စစ်ဆေးပြီး</span></p>
+</li>`).join("");
+  return `<h1><span lang="my">သုတေသန စာကြည့်တိုက်</span> · <span lang="en">Research library</span></h1>
+<p class="meta"><span lang="my">မြန်မာနိုင်ငံ ရာသီဥတုနှင့် သဘာဝပတ်ဝန်းကျင်ဆိုင်ရာ သုတေသနနှင့် အစီရင်ခံစာများ။ အယ်ဒီတာ စစ်ဆေးပြီးသည်များသာ ပြသပါသည်။</span><br><span lang="en">Research and reports on climate and environment in Myanmar. Only items checked by an editor are shown.</span> <a href="upload.html">Upload a report / အစီရင်ခံစာ တင်ရန်</a></p>
+<form id="lib-filter" class="card filters" hidden>
+<input name="q" type="search" placeholder="ရှာရန် / Search" aria-label="Search">
+<select name="topic" aria-label="Topic">${options(lib.topics, "Topic / ခေါင်းစဉ်")}</select>
+<select name="region" aria-label="Region">${options(lib.regions, "Region / ဒေသ")}</select>
+<select name="language" aria-label="Language">${langOptions(lib.languages, "Language / ဘာသာ")}</select>
+<select name="year" aria-label="Year">${options(years.map(String), "Year / ခုနှစ်")}</select>
+<span id="lib-count" class="meta"></span>
+</form>
+${items.length ? `<ul class="lib-list">${list}</ul>` : `<div class="card"><p lang="my">စစ်ဆေးပြီး အစီရင်ခံစာ မရှိသေးပါ။</p><p lang="en">No verified reports yet.</p></div>`}`;
+}
+
+export function editorPage(project) {
+  return `<!doctype html>
+<html lang="en" data-base="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Editor — ${esc(project.name)}</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header><a class="brand" href="../">${esc(project.name)}</a> <span class="badge">Editors</span></header>
+<main id="ed" data-url="${esc(project.supabase.url)}" data-key="${esc(project.supabase.publishable_key)}" data-short-max="${esc(project.writer.short_max)}" data-long-max="${esc(project.writer.long_max)}">
+<noscript><p class="card">The editor needs JavaScript.</p></noscript>
+
+<form id="login" class="card upload" hidden>
+<h1>Editor sign-in</h1>
+<label>Email<input name="email" type="email" required autocomplete="username"></label>
+<label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="primary" type="submit">Sign in</button>
+<div class="status" id="login-status" role="status"></div>
+</form>
+
+<div id="app" hidden>
+<nav class="tabs"><button data-tab="bulletins" class="primary">Bulletins</button><button data-tab="library">Library queue</button><button data-tab="log">Edit log</button><span class="meta" id="who"></span><button id="logout">Sign out</button></nav>
+
+<section id="tab-bulletins">
+<div class="card upload">
+<label>Bulletin date<select id="b-date"></select></label>
+<div id="b-form" hidden>
+<p class="meta" id="b-meta"></p>
+<label>Burmese short <span class="count" data-for="my_short"></span><textarea id="my_short" lang="my" rows="3"></textarea></label>
+<label>Burmese long <span class="count" data-for="my_long"></span><textarea id="my_long" lang="my" rows="9"></textarea></label>
+<label>English short <span class="count" data-for="en_short"></span><textarea id="en_short" rows="3"></textarea></label>
+<label>English long <span class="count" data-for="en_long"></span><textarea id="en_long" rows="9"></textarea></label>
+<label>Status<select id="b-status"><option value="published">Published</option><option value="held">Held (hide from the site)</option></select></label>
+<label class="inline"><input type="checkbox" id="b-regen"> Re-generate the Burmese audio from the edited text</label>
+<label>Or upload a recorded voice (MP3, max 10 MB)<input type="file" id="b-audio" accept="audio/mpeg,.mp3"></label>
+<button class="primary" id="b-save" type="button">Save</button>
+<p class="meta">Saved changes appear on the public site within about 15 minutes.</p>
+<div class="status" id="b-status-msg" role="status"></div>
+</div>
+</div>
+</section>
+
+<section id="tab-library" hidden>
+<p class="meta">Pending uploads. A file can be opened only after the malware scan has passed and hidden file details were removed.</p>
+<div id="lib-queue"></div>
+<h2>Recently reviewed</h2>
+<div id="lib-done"></div>
+</section>
+
+<section id="tab-log" hidden>
+<div class="card"><table><thead><tr><th>When</th><th>Who</th><th>What</th><th>Changes</th></tr></thead><tbody id="log-rows"></tbody></table></div>
+</section>
+</div>
+</main>
+<script src="../editor.js" defer></script>
+</body>
+</html>
+`;
+}
+
+export function uploadBody(project) {
+  const lib = project.library;
+  const year = new Date().getUTCFullYear();
+  return `<h1><span lang="my">အစီရင်ခံစာ တင်ရန်</span> · <span lang="en">Upload a report</span></h1>
+<div class="card">
+<p lang="my">မြန်မာနိုင်ငံ ရာသီဥတုနှင့် သဘာဝပတ်ဝန်းကျင်ဆိုင်ရာ PDF သုတေသနနှင့် အစီရင်ခံစာများ (${esc(lib.max_mb)} MB အထိ) မျှဝေပါ။ ဖိုင်ကို ဗိုင်းရပ်စ် စစ်ဆေးပြီး၊ ဖိုင်အတွင်း ကိုယ်ရေးအချက်အလက်များ ဖယ်ရှားကာ အယ်ဒီတာ စစ်ဆေးပြီးမှသာ ထုတ်ပြန်ပါမည်။ ဆက်သွယ်ရန် အချက်အလက်ကို မထည့်လည်း ရပါသည်၊ ၎င်းကို ဘယ်တော့မှ ထုတ်ပြန်မည် မဟုတ်ပါ။</p>
+<p lang="en">Share PDF research and reports (up to ${esc(lib.max_mb)} MB) on climate and environment in Myanmar. Files are scanned for viruses, hidden file details (author, software) are removed, and nothing is published until an editor checks it. Your contact is optional and is never published.</p>
+</div>
+<p id="upload-nojs" class="card">JavaScript is needed to upload. / ဖိုင်တင်ရန် JavaScript လိုအပ်ပါသည်။</p>
+<form id="upload-form" class="card upload" hidden data-url="${esc(project.supabase.url)}" data-key="${esc(project.supabase.publishable_key)}" data-max-mb="${esc(lib.max_mb)}">
+<label>PDF ဖိုင် / PDF file *<input name="file" type="file" accept="application/pdf,.pdf" required></label>
+<label>ခေါင်းစဉ် / Title *<input name="title" required minlength="3" maxlength="300"></label>
+<label>ရေးသားသူ သို့မဟုတ် အဖွဲ့အစည်း / Author or organization *<input name="author_org" required minlength="2" maxlength="300"></label>
+<label>ခုနှစ် / Year *<input name="year" type="number" required min="1900" max="${year + 1}" value="${year}"></label>
+<label>ဘာသာ / Language *<select name="language" required>${langOptions(lib.languages, "—")}</select></label>
+<label>ခေါင်းစဉ်အမျိုးအစား / Topic<select name="topic">${options(lib.topics, "—")}</select></label>
+<label>ဒေသ / Region<select name="region">${options(lib.regions, "—")}</select></label>
+<label>အကျဉ်းချုပ် / Short description *<textarea name="description" required minlength="10" maxlength="2000" rows="4"></textarea></label>
+<label>မူရင်း လင့်ခ် / Original source link<input name="source_url" type="url" placeholder="https://"></label>
+<label>ဆက်သွယ်ရန် (မထည့်လည်းရ၊ မထုတ်ပြန်ပါ) / Your contact (optional, never published)<input name="uploader_contact" maxlength="200" autocomplete="off"></label>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<progress id="upload-progress" hidden></progress>
+<button type="submit" class="primary">တင်မည် / Upload</button>
+<div id="upload-status" class="status" role="status" aria-live="polite"></div>
+</form>
+<script src="upload.js" defer></script>`;
+}
 
 function serviceWorker(bulletins, project) {
   const recent = bulletins.slice(0, project.offline_cache_days ?? 7);
@@ -292,15 +402,16 @@ self.addEventListener("fetch", (e) => {
 `;
 }
 
-export function buildSite({ config = loadConfig(), outDir = rootPath("dist"), bulletins = loadBulletins() } = {}) {
+export function buildSite({ config = loadConfig(), outDir = rootPath("dist"), bulletins = loadBulletins(), libraryItems = readJsonIfExists("data/library.json", []) } = {}) {
   const { project } = config;
   rmSync(outDir, { recursive: true, force: true });
   mkdirSync(path.join(outDir, "bulletin"), { recursive: true });
   const write = (rel, content) => writeFileSync(path.join(outDir, rel), content);
   const here = path.dirname(fileURLToPath(import.meta.url));
 
-  copyFileSync(path.join(here, "style.css"), path.join(outDir, "style.css"));
-  copyFileSync(path.join(here, "share.js"), path.join(outDir, "share.js"));
+  for (const f of ["style.css", "share.js", "upload.js", "library.js", "editor.js"]) {
+    copyFileSync(path.join(here, f), path.join(outDir, f));
+  }
 
   const latest = bulletins[0];
   write("index.html", layout({
@@ -325,8 +436,12 @@ export function buildSite({ config = loadConfig(), outDir = rootPath("dist"), bu
   const list = bulletins.map((b) => `<li><a href="bulletin/${b.date}.html">${b.date}</a> — ${esc(b.text.en.short)}</li>`).join("");
   write("archive.html", layout({ project, base: "./", title: `Archive — ${project.name}`, body: `<h1><span lang="my">မှတ်တမ်း</span> · <span lang="en">Archive</span></h1><ul class="archive">${list || "<li>None yet.</li>"}</ul>` }));
   write("about.html", layout({ project, base: "./", lang: "en", title: `About & sources — ${project.name}`, body: aboutBody(project, config) }));
-  write("library.html", layout({ project, base: "./", title: `Library — ${project.name}`, body: LIBRARY_BODY }));
-  write("upload.html", layout({ project, base: "./", title: `Upload — ${project.name}`, body: UPLOAD_BODY }));
+  write("library.html", layout({ project, base: "./", title: `Library — ${project.name}`, body: `${libraryBody(project, libraryItems)}<script src="library.js" defer></script>` }));
+  write("upload.html", layout({ project, base: "./", title: `Upload — ${project.name}`, body: uploadBody(project) }));
+  // Editor pages (sign-in required; not indexed by search engines).
+  mkdirSync(path.join(outDir, "editor"), { recursive: true });
+  write("editor/index.html", editorPage(project));
+  write("bulletin/index.json", JSON.stringify(bulletins.map((b) => b.date)));
   write("feed.xml", rss(bulletins, project));
   write("sw.js", serviceWorker(bulletins, project));
   write("manifest.webmanifest", JSON.stringify({

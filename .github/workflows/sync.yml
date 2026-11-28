@@ -1,0 +1,84 @@
+name: Sync library and editor changes
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+# Same group as the daily bulletin so the two never push at the same time.
+concurrency:
+  group: bulletin
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: github-pages
+    env:
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+      AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Any uploads waiting for a malware scan?
+        id: check
+        run: node src/sync/index.js --check
+
+      # Scanner tools are only installed when there is something to scan.
+      - name: Cache virus definitions
+        if: steps.check.outputs.needs_scan == 'true'
+        uses: actions/cache@v4
+        with:
+          path: clamav-db
+          key: clamav-${{ github.run_id }}
+          restore-keys: clamav-
+      - name: Install ClamAV, exiftool, qpdf
+        if: steps.check.outputs.needs_scan == 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q clamav clamav-freshclam libimage-exiftool-perl qpdf
+          sudo systemctl stop clamav-freshclam || true
+          mkdir -p clamav-db
+          sudo cp -r clamav-db/. /var/lib/clamav/ 2>/dev/null || true
+          sudo freshclam --quiet || sudo freshclam
+          sudo cp -r /var/lib/clamav/. clamav-db/
+          sudo chown -R "$USER" clamav-db
+
+      - name: Sync
+        id: sync
+        run: node src/sync/index.js
+
+      - name: Save changes to the repo
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data bulletins audio 2>/dev/null || git add data bulletins
+          git diff --cached --quiet || git commit -m "Sync library and editor changes"
+          git pull --rebase -q origin main
+          git push
+
+      - name: Build site
+        if: steps.sync.outputs.changed == 'true'
+        run: node src/site/build.js
+      - if: steps.sync.outputs.changed == 'true'
+        uses: actions/configure-pages@v5
+      - if: steps.sync.outputs.changed == 'true'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - if: steps.sync.outputs.changed == 'true'
+        uses: actions/deploy-pages@v4

@@ -53,6 +53,23 @@ th, td { text-align: left; padding: .35rem .3rem; border-bottom: 1px solid var(-
 .sources .ts { color: var(--muted); font-size: .85rem; }
 .unavailable { color: var(--medium); }
 .archive li { margin: .25rem 0; }
+.upload label, .filters input, .filters select { display: block; margin: .5rem 0; font-size: .95rem; }
+.upload label.inline { display: flex; gap: .4rem; align-items: center; }
+.upload input:not([type=checkbox]), .upload select, .upload textarea, .filters input, .filters select {
+  display: block; width: 100%; margin-top: .2rem; padding: .45rem .5rem; font: inherit; font-size: 1rem;
+  color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+}
+.upload button, .tabs button { font: inherit; padding: .45rem .9rem; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+.upload button.primary, .tabs button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.upload button:disabled { opacity: .6; }
+.upload progress { width: 100%; }
+.hp { position: absolute; left: -9999px; }
+.status { margin-top: .5rem; font-size: .95rem; }
+.status.error { color: var(--high); }
+.lib-list { list-style: none; padding: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 1rem 0; }
+.count { color: var(--muted); font-size: .8rem; }
+.count.over { color: var(--high); font-weight: 600; }
 footer { color: var(--muted); font-size: .85rem; padding: 2rem 1rem 3rem; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 1rem; top: .5rem; background: var(--card); padding: .3rem .6rem; }

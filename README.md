@@ -43,7 +43,7 @@ Needs **Node.js 20+**.
 
 ```bash
 npm install
-npm test                      # 50 tests, all offline (saved sample responses)
+npm test                      # 60 tests, all offline (saved sample responses)
 npm run baselines             # monthly job: flood percentiles + climate baselines (slow, ~20 min)
 npm run bulletin              # today's bulletin -> bulletins/YYYY-MM-DD.json (+ audio/ if TTS is set up)
 npm run site                  # build dist/
@@ -77,10 +77,35 @@ All optional. Copy `.env.example` and set what you have, or add them as **GitHub
 
 **Change the Claude model or the voice.** `writer.model` and `tts.voice` in `config/project.yaml`.
 
+## Research library, uploads and editors (Supabase)
+
+- **Upload** (`/upload.html`): anyone can send a PDF (max 20 MB) with title, author/organization, year, language, description, source link and an optional contact. It goes to a private `uploads/pending/` folder and a `pending` record. A hidden honeypot field stops simple bots; the database limits uploads to 30 an hour. No IP addresses are stored.
+- **Sync job** (`src/sync/index.js`, every 15 minutes): scans each new upload with ClamAV, removes hidden file details (exiftool + qpdf rewrite), and marks it clean. Infected or non-PDF files are deleted and rejected. Verified files are copied to the public `library` bucket; anything rejected later is taken down. Editor bulletin edits are copied into `bulletins/`.
+- **Library** (`/library.html`): verified items only, with search and filters (topic, region, language, year). Uploader contacts are never published.
+- **Editors** (`/editor/`): sign in, edit any bulletin's text (with live character counts), hold or re-publish it, re-generate audio or upload a recorded voice MP3, moderate the library (open the cleaned PDF, edit details, verify, reject with a reason), and read the edit log (who, when, what changed).
+
+Who can do what is enforced by row-level security in the database (`supabase/schema.sql`), not by the web pages.
+
+### One-time setup
+
+1. **Create the tables:** Supabase dashboard → **SQL Editor** → New query → paste all of `supabase/schema.sql` → **Run**.
+2. **Turn off public sign-ups:** **Authentication → Sign In / Providers** → turn off **Allow new users to sign up**. Editors are added by an admin only.
+3. **Add an editor:** **Authentication → Users → Add user → Create new user** (email + password, tick *Auto confirm*). Then in the SQL Editor run:
+   ```sql
+   insert into public.editors (user_id, name)
+   select id, 'Editor name' from auth.users where email = 'editor@example.org';
+   ```
+4. **Give GitHub the secret key:** **Project Settings → API Keys** → copy the **secret** key (`sb_secret_…`), then
+   ```bash
+   gh secret set SUPABASE_SECRET_KEY --repo smht-eng/climate-information-hackathon
+   ```
+   Never put the secret key in `config/` or in the browser. The URL and publishable key in `config/project.yaml` are public by design.
+
 ## Schedule (GitHub Actions)
 
 - `.github/workflows/daily.yml` runs at 00:00 UTC (06:30 MMT), builds the bulletin, commits it to `bulletins/`, builds the site and deploys it to GitHub Pages. GitHub can start scheduled runs a few minutes late.
 - `.github/workflows/monthly.yml` refreshes `data/` (baselines and flood percentiles) on the 1st of each month.
+- `.github/workflows/sync.yml` runs every 15 minutes: library uploads and editor changes (see above). It does nothing until `SUPABASE_SECRET_KEY` is set.
 - `.github/workflows/test.yml` runs the tests on every push.
 
 Scheduled workflows only run from the default branch (`main`). GitHub Pages must be set to **Source: GitHub Actions** in the repository settings.
@@ -99,8 +124,7 @@ GloFAS is a ~5 km global model built for larger rivers; it can miss flash floods
 - **Tier 2 sources:** NASA FIRMS fire hotspots, NASA LHASA landslide nowcast, NASA GPM IMERG observed rain, ReliefWeb reports. Rules for landslide and fire are in `config/thresholds.yaml`; fetchers need keys.
 - **Tier 3 sources:** Google Flood Forecasting API, Myanmar DMH scraper, ERA5-Land via Earth Engine, Mekong River Commission observed water levels (needs an MRC API key).
 - **Official warnings from neighbouring weather services:** the WMO/IFRC Alert Hub CAP feeds for Myanmar, Thailand, Laos, Bangladesh and India exist but currently only hold a 2015 test message, so they are not used.
-- **Research library, uploads and editor tools:** the Library and Upload pages are placeholders. They need a backend (the brief suggests Supabase: Postgres, Storage, Auth with editor roles) for the pending/verified queue, PDF metadata stripping, malware scanning and the edit log.
-- **Editor review window** (draft at 06:15, auto-publish at 07:00 unless held): needs the editor backend. The pipeline already refuses to overwrite a bulletin marked `edited_by_human` or `held`.
+- **Editor review window** (draft at 06:15, auto-publish at 07:00 unless held): editors can hold or edit any bulletin after it is published, and the pipeline never overwrites a bulletin marked `edited_by_human` or `held`, but there is no pre-publication draft step yet.
 - **Burmese review:** the Burmese labels, actions and page text were drafted by an AI and need a native speaker's review. Burmese place names should be checked against MIMU place-name data.
 
 ## Licences and attribution
