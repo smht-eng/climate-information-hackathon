@@ -2,18 +2,18 @@
   "date": "2026-11-28",
   "project": "Fork Transmission",
   "status": "published",
-  "generated_at": "2026-11-28T08:54:34.301Z",
+  "generated_at": "2026-11-28T08:56:16.626Z",
   "edited_by_human": false,
   "writer": "template",
   "template_fallbacks": [],
   "text": {
     "en": {
       "short": "No warnings today for northern and eastern Myanmar.",
-      "long": "No warnings today for northern and eastern Myanmar.\nHottest: Hpa-an 32°C."
+      "long": "No warnings today for northern and eastern Myanmar."
     },
     "my": {
       "short": "ယနေ့ မြန်မာ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်းအတွက် သတိပေးချက် မရှိပါ။",
-      "long": "ယနေ့ မြန်မာ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်းအတွက် သတိပေးချက် မရှိပါ။\nအပူဆုံး: ဘားအံ ၃၂°C။"
+      "long": "ယနေ့ မြန်မာ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်းအတွက် သတိပေးချက် မရှိပါ။"
     }
   },
   "disclaimer": {
@@ -21,49 +21,49 @@
     "my": "အောက်ပါ ရင်းမြစ်များမှ အလိုအလျောက် ထုတ်ပြန်ထားပါသည်။ ဒေသတွင်း အခြေအနေနှင့် ယုံကြည်ရသော ဒေသခံ ခေါင်းဆောင်များထံ စစ်ဆေးပါ။"
   },
   "audio": {
-    "status": "not generated",
+    "status": "not configured",
     "path": null
   },
   "sources": [
-    {
-      "source_name": "Open-Meteo",
-      "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models",
-      "url": "https://api.open-meteo.com/v1/forecast?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
-      "data_valid_time": "2026-11-28 to 2026-11-30",
-      "fetched_at": "2026-11-28T08:54:21.574Z"
-    },
     {
       "source_name": "Open-Meteo Global Flood API",
       "dataset": "GloFAS v4 river discharge forecast (Copernicus Emergency Management Service)",
       "url": "https://flood-api.open-meteo.com/v1/flood?latitude=25.325005%2C24.225006%2C25.975006%2C16.825005%2C16.725006%2C19.625&longitude=97.375%2C97.17502%2C95.625%2C97.57501%2C98.475006%2C97.275024&daily=river_discharge%2Criver_discharge_max%2Criver_discharge_p75&forecast_days=7",
       "data_valid_time": "2026-11-28 to 2026-12-04",
-      "fetched_at": "2026-11-28T08:54:21.642Z"
+      "fetched_at": "2026-11-28T08:55:25.629Z"
     },
     {
       "source_name": "Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo",
       "dataset": "CAMS global air quality forecast (PM2.5, US AQI)",
       "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&hourly=pm2_5%2Cus_aqi&timezone=Asia%2FYangon&forecast_days=2",
       "data_valid_time": "2026-11-28 to 2026-11-29",
-      "fetched_at": "2026-11-28T08:54:21.645Z"
+      "fetched_at": "2026-11-28T08:55:25.630Z"
+    },
+    {
+      "source_name": "USGS Earthquake Hazards Program",
+      "dataset": "Real-time earthquake feed, M2.5+ past day",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+      "data_valid_time": "2026-11-28T08:55:10.000Z",
+      "fetched_at": "2026-11-28T08:55:25.631Z"
     },
     {
       "source_name": "GDACS (UN / EU Joint Research Centre)",
       "dataset": "Global Disaster Alert and Coordination System current events",
       "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;DR;WF&alertlevel=green;orange;red",
-      "data_valid_time": "2026-11-28T08:54:21.648Z",
-      "fetched_at": "2026-11-28T08:54:21.648Z"
+      "data_valid_time": "2026-11-28T08:55:25.632Z",
+      "fetched_at": "2026-11-28T08:55:25.632Z"
     },
     {
       "source_name": "Thai Meteorological Department (TMD)",
       "dataset": "7-day provincial forecast and weather warnings (cross-check for the Thai border)",
       "url": "https://data.tmd.go.th/api/WeatherForecast7Days/V2/?uid=api&ukey=api12345",
       "data_valid_time": "2026-11-28 to 2026-12-04",
-      "fetched_at": "2026-11-28T08:54:21.650Z"
+      "fetched_at": "2026-11-28T08:55:25.633Z"
     }
   ],
   "sources_unavailable": [
     {
-      "source_name": "USGS Earthquake Hazards Program",
+      "source_name": "Open-Meteo",
       "error": "fetch failed"
     }
   ],
@@ -72,28 +72,7 @@
     "region_en": "northern and eastern Myanmar",
     "region_my": "မြန်မာနိုင်ငံ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်း",
     "hazards": [],
-    "overview": {
-      "hottest": {
-        "location": {
-          "id": "hpa_an",
-          "name_en": "Hpa-an",
-          "name_my": "ဘားအံ",
-          "state_en": "Kayin",
-          "state_my": "ကရင်"
-        },
-        "max_temp_c": 32
-      },
-      "wettest": {
-        "location": {
-          "id": "myitkyina",
-          "name_en": "Myitkyina",
-          "name_my": "မြစ်ကြီးနား",
-          "state_en": "Kachin",
-          "state_my": "ကချင်"
-        },
-        "rain_mm": 0
-      }
-    },
+    "overview": null,
     "cross_checks": {
       "tmd_border_forecast": [
         {
@@ -135,21 +114,12 @@
     "notes": [],
     "sources_used": [
       {
-        "id": "openmeteo_forecast",
-        "source_name": "Open-Meteo",
-        "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models",
-        "url": "https://api.open-meteo.com/v1/forecast?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
-        "data_valid_time": "2026-11-28 to 2026-11-30",
-        "fetched_at": "2026-11-28T08:54:21.574Z",
-        "status": "ok"
-      },
-      {
         "id": "openmeteo_flood",
         "source_name": "Open-Meteo Global Flood API",
         "dataset": "GloFAS v4 river discharge forecast (Copernicus Emergency Management Service)",
         "url": "https://flood-api.open-meteo.com/v1/flood?latitude=25.325005%2C24.225006%2C25.975006%2C16.825005%2C16.725006%2C19.625&longitude=97.375%2C97.17502%2C95.625%2C97.57501%2C98.475006%2C97.275024&daily=river_discharge%2Criver_discharge_max%2Criver_discharge_p75&forecast_days=7",
         "data_valid_time": "2026-11-28 to 2026-12-04",
-        "fetched_at": "2026-11-28T08:54:21.642Z",
+        "fetched_at": "2026-11-28T08:55:25.629Z",
         "status": "ok"
       },
       {
@@ -158,7 +128,16 @@
         "dataset": "CAMS global air quality forecast (PM2.5, US AQI)",
         "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&hourly=pm2_5%2Cus_aqi&timezone=Asia%2FYangon&forecast_days=2",
         "data_valid_time": "2026-11-28 to 2026-11-29",
-        "fetched_at": "2026-11-28T08:54:21.645Z",
+        "fetched_at": "2026-11-28T08:55:25.630Z",
+        "status": "ok"
+      },
+      {
+        "id": "usgs",
+        "source_name": "USGS Earthquake Hazards Program",
+        "dataset": "Real-time earthquake feed, M2.5+ past day",
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+        "data_valid_time": "2026-11-28T08:55:10.000Z",
+        "fetched_at": "2026-11-28T08:55:25.631Z",
         "status": "ok"
       },
       {
@@ -166,8 +145,8 @@
         "source_name": "GDACS (UN / EU Joint Research Centre)",
         "dataset": "Global Disaster Alert and Coordination System current events",
         "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;DR;WF&alertlevel=green;orange;red",
-        "data_valid_time": "2026-11-28T08:54:21.648Z",
-        "fetched_at": "2026-11-28T08:54:21.648Z",
+        "data_valid_time": "2026-11-28T08:55:25.632Z",
+        "fetched_at": "2026-11-28T08:55:25.632Z",
         "status": "ok"
       },
       {
@@ -176,18 +155,18 @@
         "dataset": "7-day provincial forecast and weather warnings (cross-check for the Thai border)",
         "url": "https://data.tmd.go.th/api/WeatherForecast7Days/V2/?uid=api&ukey=api12345",
         "data_valid_time": "2026-11-28 to 2026-12-04",
-        "fetched_at": "2026-11-28T08:54:21.650Z",
+        "fetched_at": "2026-11-28T08:55:25.633Z",
         "status": "ok"
       }
     ],
     "sources_unavailable": [
       {
-        "id": "usgs",
-        "source_name": "USGS Earthquake Hazards Program",
+        "id": "openmeteo_forecast",
+        "source_name": "Open-Meteo",
         "dataset": null,
-        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
         "data_valid_time": null,
-        "fetched_at": "2026-11-28T08:54:21.647Z",
+        "fetched_at": "2026-11-28T08:55:25.597Z",
         "status": "unavailable",
         "error": "fetch failed"
       }
