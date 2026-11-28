@@ -1,0 +1,25 @@
+{
+  "name": "fork-transmission",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Low-bandwidth daily climate and disaster bulletin for northern and eastern Myanmar.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "bulletin": "node src/pipeline.js",
+    "baselines": "node src/baselines/build.js",
+    "site": "node src/site/build.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smht-eng/climate-information-hackathon.git"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "yaml": "^2.9.1"
+  }
+}

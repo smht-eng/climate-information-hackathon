@@ -1,0 +1,170 @@
+# Locations used by the bulletin.
+#
+# type: town  -> weather, air quality (and landslide once Tier 2 is on)
+# type: river -> river flood forecast (GloFAS). The monthly baseline job snaps
+#                each river point to the modelled river and stores the snapped
+#                coordinates in data/flood-thresholds.json.
+# hilly: true -> used by the landslide rule.
+#
+# Coordinates: towns were checked against GeoNames (via the Open-Meteo
+# geocoding API) on 2026-11-28, except where `verify` says otherwise.
+# Burmese names still need checking against MIMU place-name data.
+
+towns:
+  - id: myitkyina
+    name_en: Myitkyina
+    name_my: မြစ်ကြီးနား
+    state_en: Kachin
+    state_my: ကချင်
+    lat: 25.3833
+    lon: 97.3964
+    hilly: false
+  - id: bhamo
+    name_en: Bhamo
+    name_my: ဗန်းမော်
+    state_en: Kachin
+    state_my: ကချင်
+    lat: 24.2526
+    lon: 97.2336
+    hilly: false
+  - id: putao
+    name_en: Putao
+    name_my: ပူတာအို
+    state_en: Kachin
+    state_my: ကချင်
+    lat: 27.3526
+    lon: 97.4004
+    hilly: true
+  - id: hpakant
+    name_en: Hpakant
+    name_my: ဖားကန့်
+    state_en: Kachin
+    state_my: ကချင်
+    lat: 25.6138
+    lon: 96.3148
+    hilly: true
+  - id: hkamti
+    name_en: Hkamti
+    name_my: ခန္တီး
+    state_en: Sagaing
+    state_my: စစ်ကိုင်း
+    lat: 25.9900
+    lon: 95.6900
+    hilly: true
+    verify: Not found in GeoNames by name; approximate town-centre coordinates.
+  - id: lashio
+    name_en: Lashio
+    name_my: လားရှိုး
+    state_en: Northern Shan
+    state_my: ရှမ်းမြောက်
+    lat: 22.9359
+    lon: 97.7498
+    hilly: true
+  - id: muse
+    name_en: Muse
+    name_my: မူဆယ်
+    state_en: Northern Shan
+    state_my: ရှမ်းမြောက်
+    lat: 23.9974
+    lon: 97.9011
+    hilly: true
+  - id: taunggyi
+    name_en: Taunggyi
+    name_my: တောင်ကြီး
+    state_en: Southern Shan
+    state_my: ရှမ်းတောင်
+    lat: 20.7892
+    lon: 97.0378
+    hilly: true
+  - id: kengtung
+    name_en: Kengtung
+    name_my: ကျိုင်းတုံ
+    state_en: Eastern Shan
+    state_my: ရှမ်းအရှေ့
+    lat: 21.2915
+    lon: 99.6041
+    hilly: true
+  - id: tachileik
+    name_en: Tachileik
+    name_my: တာချီလိတ်
+    state_en: Eastern Shan
+    state_my: ရှမ်းအရှေ့
+    lat: 20.4475
+    lon: 99.8808
+    hilly: true
+  - id: loikaw
+    name_en: Loikaw
+    name_my: လွိုင်ကော်
+    state_en: Kayah (Karenni)
+    state_my: ကယား (ကရင်နီ)
+    lat: 19.6780
+    lon: 97.2098
+    hilly: true
+  - id: demoso
+    name_en: Demoso
+    name_my: ဒီးမော့ဆို
+    state_en: Kayah (Karenni)
+    state_my: ကယား (ကရင်နီ)
+    lat: 19.5498
+    lon: 97.1560
+    hilly: true
+  - id: hpa_an
+    name_en: Hpa-an
+    name_my: ဘားအံ
+    state_en: Kayin
+    state_my: ကရင်
+    lat: 16.8895
+    lon: 97.6348
+    hilly: false
+  - id: myawaddy
+    name_en: Myawaddy
+    name_my: မြဝတီ
+    state_en: Kayin
+    state_my: ကရင်
+    lat: 16.6891
+    lon: 98.5089
+    hilly: false
+
+rivers:
+  - id: ayeyarwady_myitkyina
+    name_en: Ayeyarwady near Myitkyina
+    name_my: မြစ်ကြီးနား အနီး ဧရာဝတီမြစ်
+    state_en: Kachin
+    state_my: ကချင်
+    lat: 25.38
+    lon: 97.40
+  - id: ayeyarwady_bhamo
+    name_en: Ayeyarwady near Bhamo
+    name_my: ဗန်းမော် အနီး ဧရာဝတီမြစ်
+    state_en: Kachin
+    state_my: ကချင်
+    lat: 24.26
+    lon: 97.22
+  - id: chindwin_hkamti
+    name_en: Chindwin near Hkamti
+    name_my: ခန္တီး အနီး ချင်းတွင်းမြစ်
+    state_en: Sagaing
+    state_my: စစ်ကိုင်း
+    lat: 25.99
+    lon: 95.68
+  - id: thanlwin_hpa_an
+    name_en: Thanlwin (Salween) near Hpa-an
+    name_my: ဘားအံ အနီး သံလွင်မြစ်
+    state_en: Kayin
+    state_my: ကရင်
+    lat: 16.90
+    lon: 97.64
+  - id: moei_myawaddy
+    name_en: Moei river near Myawaddy
+    name_my: မြဝတီ အနီး သောင်ရင်းမြစ်
+    state_en: Kayin
+    state_my: ကရင်
+    lat: 16.69
+    lon: 98.52
+  - id: balu_loikaw
+    name_en: Balu Chaung (Pilu river) near Loikaw
+    name_my: လွိုင်ကော် အနီး ဘီလူးချောင်း
+    state_en: Kayah (Karenni)
+    state_my: ကယား (ကရင်နီ)
+    lat: 19.68
+    lon: 97.21

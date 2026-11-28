@@ -1,0 +1,84 @@
+# Project-wide settings. To rename the project, change `name` (and `name_my`).
+name: Fork Transmission
+name_my: Fork Transmission
+tagline_en: Daily climate and disaster bulletin for northern and eastern Myanmar
+tagline_my: မြန်မာနိုင်ငံ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်းအတွက် နေ့စဉ် ရာသီဥတုနှင့် သဘာဝဘေး သတင်းလွှာ
+
+# Public URL of the site (used in feeds and share links). No trailing slash.
+site_url: https://smht-eng.github.io/climate-information-hackathon
+
+timezone: Asia/Yangon
+publish_time_local: "07:00"
+
+# Region bounding box used by FIRMS, USGS and GDACS filters.
+bbox:
+  west: 94.5
+  south: 15.5
+  east: 101.5
+  north: 28.5
+
+# Turn sources on or off. Tier 2/3 sources stay off until their keys arrive.
+sources:
+  openmeteo_forecast: true
+  openmeteo_flood: true
+  openmeteo_air: true
+  usgs: true
+  gdacs: true
+  tmd: true
+  # Tier 2 (not built yet)
+  firms: false
+  lhasa: false
+  imerg: false
+  reliefweb: false
+  # Tier 3 (not built yet)
+  google_flood: false
+  dmh_scraper: false
+
+forecast:
+  # Main model first. Check current names at https://open-meteo.com/en/docs
+  models: [ecmwf_ifs025, gfs_seamless]
+  model_labels:
+    ecmwf_ifs025: ECMWF IFS
+    gfs_seamless: NOAA GFS
+  forecast_days: 3
+
+flood:
+  forecast_days: 7
+  # Reanalysis period used to compute flood percentiles.
+  history_start: "1984-01-01"
+
+baselines:
+  # Climate normal period and the +/- window (days) around each calendar day.
+  start_year: 1991
+  end_year: 2020
+  window_days: 7
+
+tmd:
+  # TMD open-data credentials. The public demo key works for the 7-day forecast;
+  # override with TMD_UID / TMD_UKEY env vars if TMD issues you your own.
+  uid_default: api
+  ukey_default: api12345
+  # `towns` are the Myanmar towns whose rain confidence a TMD heavy-rain
+  # warning for that side of the border can raise.
+  border_provinces:
+    - { name: Mae Hong Son, next_to: Kayah (Karenni), towns: [loikaw, demoso] }
+    - { name: Tak, next_to: Kayin (Myawaddy), towns: [myawaddy, hpa_an] }
+    - { name: Chiang Rai, next_to: eastern Shan (Tachileik), towns: [tachileik, kengtung] }
+
+writer:
+  # "claude" uses the Claude API when ANTHROPIC_API_KEY is set, else falls back to "template".
+  provider: claude
+  model: claude-opus-5-5
+  short_max: 200
+  long_max: 1000
+  disclaimer_en: Automatically generated from the sources below. Check local conditions and trusted local leaders.
+  disclaimer_my: အောက်ပါ ရင်းမြစ်များမှ အလိုအလျောက် ထုတ်ပြန်ထားပါသည်။ ဒေသတွင်း အခြေအနေနှင့် ယုံကြည်ရသော ဒေသခံ ခေါင်းဆောင်များထံ စစ်ဆေးပါ။
+
+tts:
+  # "azure" needs AZURE_SPEECH_KEY and AZURE_SPEECH_REGION; "none" skips audio.
+  provider: azure
+  voice: my-MM-NilarNeural   # or my-MM-ThihaNeural
+  format: audio-24khz-48kbitrate-mono-mp3
+
+# Number of recent bulletins the offline service worker keeps.
+offline_cache_days: 7

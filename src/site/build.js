@@ -1,0 +1,314 @@
+// Static site generator. Reads bulletins/*.json and writes dist/.
+// Pages work without JavaScript; share.js only adds copy / share buttons.
+
+import { mkdirSync, readdirSync, readFileSync, writeFileSync, copyFileSync, existsSync, rmSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL, fileURLToPath } from "node:url";
+import { loadConfig, rootPath } from "../lib/config.js";
+import { LABELS } from "../writer/phrases.js";
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const paras = (text) => esc(text).split(/\n+/).map((p) => `<p>${p}</p>`).join("");
+
+export function loadBulletins(dir = rootPath("bulletins")) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+    .map((f) => JSON.parse(readFileSync(path.join(dir, f), "utf8")))
+    .filter((b) => b.status === "published")
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
+function layout({ project, title, base, body, lang = "my" }) {
+  return `<!doctype html>
+<html lang="${lang}" data-base="${base}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(project.tagline_en)}">
+<link rel="stylesheet" href="${base}style.css">
+<link rel="manifest" href="${base}manifest.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="${esc(project.name)}" href="${base}feed.xml">
+<meta name="theme-color" content="#b4532a">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="${base}">${esc(project.name)}</a>
+<p class="tag"><span lang="my">${esc(project.tagline_my)}</span><br><span lang="en">${esc(project.tagline_en)}</span></p>
+<nav>
+<a href="${base}">ယနေ့ / Today</a>
+<a href="${base}archive.html">မှတ်တမ်း / Archive</a>
+<a href="${base}library.html">စာကြည့်တိုက် / Library</a>
+<a href="${base}upload.html">တင်ရန် / Upload</a>
+<a href="${base}about.html">အကြောင်း / About &amp; sources</a>
+</nav>
+</header>
+<main id="main">
+${body}
+</main>
+<footer>
+<p lang="en">${esc(project.name)} is an independent community project. It is not a government or official agency. Data: Open-Meteo, Copernicus (CAMS, GloFAS), ECMWF, NOAA, USGS, GDACS, Thai Meteorological Department. See <a href="${base}about.html">About &amp; sources</a> for licences.</p>
+</footer>
+<script src="${base}share.js" defer></script>
+</body>
+</html>
+`;
+}
+
+function shareBlock(b, project, lang, url) {
+  const text = b.text[lang].short;
+  const t = encodeURIComponent(text);
+  const u = encodeURIComponent(url);
+  const L = lang === "my"
+    ? { copy: "စာတို ကူးယူရန်", done: "ကူးယူပြီး", share: "မျှဝေရန်" }
+    : { copy: "Copy short text", done: "Copied", share: "Share" };
+  return `<div class="share">
+<button class="js-only primary" data-share data-text="${esc(text)}" data-url="${esc(url)}">${L.share}</button>
+<button class="js-only" data-copy data-text="${esc(text)}" data-done="${L.done}">${L.copy}</button>
+<a href="https://www.facebook.com/sharer/sharer.php?u=${u}" rel="noopener">Facebook</a>
+<a href="https://t.me/share/url?url=${u}&amp;text=${t}" rel="noopener">Telegram</a>
+<a href="viber://forward?text=${t}%20${u}">Viber</a>
+<a href="https://wa.me/?text=${t}%20${u}" rel="noopener">WhatsApp</a>
+</div>`;
+}
+
+function hazardTable(b) {
+  const hs = b.facts.hazards;
+  if (!hs.length) return "";
+  const rows = hs.map((h) => {
+    const v = Object.entries(h.values).filter(([, x]) => x != null && typeof x !== "object").map(([k, x]) => `${esc(k.replace(/_/g, " "))}: ${esc(x)}`).join("<br>");
+    return `<tr><td>${esc(LABELS[h.level]?.en ?? h.level)}<br><span lang="my">${esc(LABELS[h.level]?.my ?? "")}</span></td><td>${esc(h.location?.name_en ?? "")}${h.location ? `<br><span lang="my">${esc(h.location.name_my)}</span>` : ""}</td><td>${esc(h.day)}</td><td>${v}</td><td class="conf-${h.confidence}">${esc(h.confidence)}</td></tr>`;
+  }).join("");
+  return `<h2>Details / အသေးစိတ်</h2>
+<div class="card"><table><thead><tr><th>Hazard</th><th>Place</th><th>Day</th><th>Values</th><th>Confidence</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="meta">Confidence is <b>high</b> when two independent models (or a model and an observation) agree, and <b>medium</b> ("possible") when only one does.</p></div>`;
+}
+
+function sourcesBlock(b) {
+  const ok = b.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.source_name)}</a> — ${esc(s.dataset)}<br><span class="ts">Data: ${esc(s.data_valid_time)} · fetched ${esc(s.fetched_at)}</span></li>`).join("");
+  const bad = b.sources_unavailable.map((s) => `<li class="unavailable">${esc(s.source_name)}: unavailable today, not used / ယနေ့ မရရှိပါ</li>`).join("");
+  return `<h2>Sources / ရင်းမြစ်များ</h2><ul class="sources">${ok}${bad}</ul>`;
+}
+
+// The long text often opens with the short text; don't show it twice.
+const longWithoutShort = (long, short) => (long.startsWith(short) ? long.slice(short.length).trim() : long);
+
+export function bulletinBody(b, project, base) {
+  const url = `${project.site_url}/bulletin/${b.date}.html`;
+  const edited = b.edited_by_human ? ` <span class="badge edited" lang="en">Edited by a human</span>` : ` <span class="badge" lang="en">Automatic</span>`;
+  const audio = b.audio?.status === "ok"
+    ? `<audio controls preload="none" src="${base}${esc(b.audio.path)}"></audio><p><a href="${base}${esc(b.audio.path)}" download>MP3 ဒေါင်းလုဒ် / Download MP3</a></p>`
+    : `<p class="meta">Audio is not available for this bulletin. / ဤသတင်းလွှာအတွက် အသံဖိုင် မရှိပါ။</p>`;
+  return `<h1><span lang="my">ရာသီဥတု သတင်းလွှာ</span> · <span lang="en">Bulletin</span> ${esc(b.date)}</h1>
+<p class="meta">07:00 MMT${edited}</p>
+
+<section lang="my" class="card">
+<p class="short">${esc(b.text.my.short)}</p>
+${audio}
+<div class="long">${paras(longWithoutShort(b.text.my.long, b.text.my.short))}</div>
+${shareBlock(b, project, "my", url)}
+<p class="disclaimer">${esc(b.disclaimer.my)}</p>
+</section>
+
+<section lang="en" class="card">
+<p class="short">${esc(b.text.en.short)}</p>
+<div class="long">${paras(longWithoutShort(b.text.en.long, b.text.en.short))}</div>
+${shareBlock(b, project, "en", url)}
+<p class="disclaimer">${esc(b.disclaimer.en)}</p>
+</section>
+
+<p class="meta"><a href="${base}bulletin/${b.date}.txt">Plain text</a> · <a href="${base}bulletin/${b.date}.json">JSON</a></p>
+${hazardTable(b)}
+${sourcesBlock(b)}`;
+}
+
+export function plainText(b, project) {
+  const src = b.sources.map((s) => `- ${s.source_name}: ${s.dataset} (${s.data_valid_time}) ${s.url}`).join("\n");
+  const bad = b.sources_unavailable.length ? `\nUnavailable today: ${b.sources_unavailable.map((s) => s.source_name).join(", ")}\n` : "";
+  return `${project.name} — ${b.date}
+
+[မြန်မာ]
+${b.text.my.short}
+
+${b.text.my.long}
+
+${b.disclaimer.my}
+
+[English]
+${b.text.en.short}
+
+${b.text.en.long}
+
+${b.disclaimer.en}
+
+Sources:
+${src}
+${bad}`;
+}
+
+function publicJson(b) {
+  // Everything except raw facts internals that are not useful to re-publishers.
+  const { facts, ...rest } = b;
+  return { ...rest, hazards: facts.hazards, overview: facts.overview };
+}
+
+function rss(bulletins, project) {
+  const items = bulletins.slice(0, 30).map((b) => `<item>
+<title>${esc(`${project.name} ${b.date}`)}</title>
+<link>${esc(`${project.site_url}/bulletin/${b.date}.html`)}</link>
+<guid isPermaLink="true">${esc(`${project.site_url}/bulletin/${b.date}.html`)}</guid>
+<pubDate>${new Date(`${b.date}T00:30:00Z`).toUTCString()}</pubDate>
+<description>${esc(`${b.text.my.short}\n\n${b.text.en.short}`)}</description>
+</item>`).join("\n");
+  return `<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel>
+<title>${esc(project.name)}</title>
+<link>${esc(project.site_url)}/</link>
+<description>${esc(project.tagline_en)}</description>
+<language>my</language>
+${items}
+</channel></rss>
+`;
+}
+
+function aboutBody(project, config) {
+  const towns = config.locations.towns.map((t) => `${esc(t.name_en)} (<span lang="my">${esc(t.name_my)}</span>)`).join(", ");
+  const rivers = config.locations.rivers.map((r) => esc(r.name_en)).join(", ");
+  const th = config.thresholds;
+  return `<h1 lang="en">About &amp; sources</h1>
+<div lang="en">
+<p>${esc(project.name)} publishes a short daily climate and disaster bulletin for northern and eastern Myanmar at 07:00 Myanmar Time, in Burmese and English, with every source listed underneath so anyone can check it. It is an independent community project, not a government or official agency.</p>
+
+<h2>What it covers</h2>
+<p>Every day: heat, rain and river floods. Only when they cross a threshold: smoke and haze, and earthquakes. Landslide risk, fire hotspots and observed rainfall will be added when those data sources are connected.</p>
+<p>Towns: ${towns}.</p>
+<p>River points: ${rivers}.</p>
+
+<h2>How warnings are decided</h2>
+<ul>
+<li>Heat caution: feels-like maximum ≥ ${th.heat.caution_apparent_max_c}°C. Heat danger: ≥ ${th.heat.danger_apparent_max_c}°C. Heat wave: maximum temperature at least ${th.heat.heatwave_min_max_c}°C and above the local 1991–2020 90th percentile for ${th.heat.heatwave_consecutive_days}+ days in a row.</li>
+<li>Heavy rain: ≥ ${th.rain.heavy_mm} mm in a day. Very heavy rain: ≥ ${th.rain.very_heavy_mm} mm.</li>
+<li>River floods: forecast river flow above the point's ${th.flood.watch_percentile}th (watch), ${th.flood.warning_percentile}th (warning) or ${th.flood.severe_percentile}th (severe) percentile of daily flow since 1984.</li>
+<li>Unhealthy air: daily mean PM2.5 ≥ ${th.smoke.unhealthy_pm25} µg/m³; very unhealthy ≥ ${th.smoke.very_unhealthy_pm25} µg/m³.</li>
+<li>Earthquakes: magnitude ≥ ${th.earthquake.min_magnitude} in the region in the last 24 hours, or ≥ ${th.earthquake.near_town_min_magnitude} within ${th.earthquake.near_town_km} km of a listed town.</li>
+<li>Confidence: <b>high</b> when two independent weather models agree (ECMWF and NOAA GFS), or when a model is backed by a cross-check; <b>medium</b> ("possible") when only one does.</li>
+</ul>
+
+<h2>Limits</h2>
+<p>River flood forecasts come from GloFAS, a global model with ~5 km cells built for larger rivers. It can miss flash floods in small mountain streams, so watch heavy-rain warnings in hilly areas. Air quality comes from a ~45 km global model. Forecasts can be wrong: always check local conditions and listen to trusted local leaders.</p>
+<p>The bulletin text is written automatically from the data. If an AI writer is used, it only receives the day's facts and every number it writes is checked against those facts. A badge shows when a person has reviewed or edited a bulletin.</p>
+
+<h2>Data sources and licences</h2>
+<ul class="sources">
+<li><a href="https://open-meteo.com/">Open-Meteo</a> weather forecast (ECMWF IFS and NOAA GFS models), historical weather (ERA5 / ERA5-Land, Copernicus Climate Change Service) and flood API. Data licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+<li>River discharge: GloFAS v4, <a href="https://emergency.copernicus.eu/">Copernicus Emergency Management Service</a>, via Open-Meteo.</li>
+<li>Air quality: Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo. Contains modified Copernicus Atmosphere Monitoring Service information.</li>
+<li>Earthquakes: <a href="https://earthquake.usgs.gov/">USGS Earthquake Hazards Program</a> (public domain).</li>
+<li>Disaster events: <a href="https://www.gdacs.org/">GDACS</a>, Global Disaster Alert and Coordination System (UN, European Commission JRC).</li>
+<li>Thai border cross-check: <a href="https://data.tmd.go.th/">Thai Meteorological Department open data</a>. Used only to check our forecasts near the border, never as a forecast for Myanmar towns.</li>
+</ul>
+
+<h2>Learn more</h2>
+<ul>
+<li><a href="https://sites.research.google/floods/">Google Flood Hub</a> (river flood map)</li>
+<li><a href="https://landslides.nasa.gov/viewer">NASA Landslide Viewer</a></li>
+<li><a href="https://firms.modaps.eosdis.nasa.gov/map/">NASA FIRMS fire map</a></li>
+<li><a href="https://servir.adpc.net/">ADPC / SERVIR Southeast Asia</a></li>
+</ul>
+
+<h2>Re-publish</h2>
+<p>Newsrooms and groups may re-publish the bulletin. Machine-readable versions: <a href="bulletin/latest.txt">latest.txt</a>, <a href="bulletin/latest.json">latest.json</a>, <a href="feed.xml">RSS</a>. Please keep the sources and the disclaimer.</p>
+
+<h2>Privacy</h2>
+<p>This site does not use cookies or tracking analytics and does not collect personal data from readers.</p>
+</div>`;
+}
+
+const LIBRARY_BODY = `<h1><span lang="my">သုတေသန စာကြည့်တိုက်</span> · <span lang="en">Research library</span></h1>
+<div class="card" lang="en"><p>The library of verified climate research and reports on Myanmar is being set up. Uploaded reports will appear here only after an editor has checked them.</p></div>
+<div class="card" lang="my"><p>မြန်မာနိုင်ငံ ရာသီဥတုဆိုင်ရာ စစ်ဆေးပြီး သုတေသနနှင့် အစီရင်ခံစာများ စာကြည့်တိုက်ကို ပြင်ဆင်နေဆဲ ဖြစ်ပါသည်။ တင်ထားသော အစီရင်ခံစာများကို အယ်ဒီတာ စစ်ဆေးပြီးမှသာ ဤနေရာတွင် ပြသပါမည်။</p></div>`;
+
+const UPLOAD_BODY = `<h1><span lang="my">အစီရင်ခံစာ တင်ရန်</span> · <span lang="en">Upload a report</span></h1>
+<div class="card" lang="en"><p>Report uploads are not open yet. When they open, you will be able to share PDF research and reports (up to 20 MB) on climate and environment in Myanmar. Nothing is published until an editor verifies it, and your contact details will be optional.</p></div>
+<div class="card" lang="my"><p>အစီရင်ခံစာ တင်ခြင်းကို မဖွင့်ရသေးပါ။ ဖွင့်သည့်အခါ မြန်မာနိုင်ငံ ရာသီဥတုနှင့် သဘာဝပတ်ဝန်းကျင်ဆိုင်ရာ PDF သုတေသနနှင့် အစီရင်ခံစာများ (၂၀ MB အထိ) မျှဝေနိုင်ပါမည်။ အယ်ဒီတာ စစ်ဆေးပြီးမှသာ ထုတ်ပြန်မည်ဖြစ်ပြီး ဆက်သွယ်ရန် အချက်အလက် ပေးရန် မလိုအပ်ပါ။</p></div>`;
+
+function serviceWorker(bulletins, project) {
+  const recent = bulletins.slice(0, project.offline_cache_days ?? 7);
+  const precache = ["./", "style.css", "share.js", "archive.html", "about.html", "bulletin/latest.txt",
+    ...recent.map((b) => `bulletin/${b.date}.html`),
+    ...recent.filter((b) => b.audio?.status === "ok").map((b) => b.audio.path)];
+  const version = bulletins[0]?.generated_at ?? new Date().toISOString();
+  return `// Generated. Caches the latest bulletins and their audio for offline use.
+const CACHE = "ft-${version.replace(/[^0-9]/g, "")}";
+const PRECACHE = ${JSON.stringify(precache)};
+self.addEventListener("install", (e) => {
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.allSettled(PRECACHE.map((u) => c.add(new Request(u, { cache: "reload" }))))).then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", (e) => {
+  e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener("fetch", (e) => {
+  const req = e.request;
+  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  const isPage = req.mode === "navigate" || req.url.endsWith(".html") || req.url.endsWith(".txt") || req.url.endsWith(".json");
+  if (isPage) {
+    // Network first so readers get today's bulletin; cache when offline.
+    e.respondWith(fetch(req).then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; }).catch(() => caches.match(req).then((r) => r || caches.match("./"))));
+  } else {
+    e.respondWith(caches.match(req).then((r) => r || fetch(req)));
+  }
+});
+`;
+}
+
+export function buildSite({ config = loadConfig(), outDir = rootPath("dist"), bulletins = loadBulletins() } = {}) {
+  const { project } = config;
+  rmSync(outDir, { recursive: true, force: true });
+  mkdirSync(path.join(outDir, "bulletin"), { recursive: true });
+  const write = (rel, content) => writeFileSync(path.join(outDir, rel), content);
+  const here = path.dirname(fileURLToPath(import.meta.url));
+
+  copyFileSync(path.join(here, "style.css"), path.join(outDir, "style.css"));
+  copyFileSync(path.join(here, "share.js"), path.join(outDir, "share.js"));
+
+  const latest = bulletins[0];
+  write("index.html", layout({
+    project, base: "./", title: `${project.name} — ${latest?.date ?? ""}`,
+    body: latest ? bulletinBody(latest, project, "./") : `<p>No bulletin has been published yet.</p>`,
+  }));
+
+  for (const b of bulletins) {
+    write(`bulletin/${b.date}.html`, layout({ project, base: "../", title: `${project.name} — ${b.date}`, body: bulletinBody(b, project, "../") }));
+    write(`bulletin/${b.date}.txt`, plainText(b, project));
+    write(`bulletin/${b.date}.json`, JSON.stringify(publicJson(b), null, 2));
+    if (b.audio?.status === "ok" && existsSync(rootPath(b.audio.path))) {
+      mkdirSync(path.join(outDir, "audio"), { recursive: true });
+      copyFileSync(rootPath(b.audio.path), path.join(outDir, b.audio.path));
+    }
+  }
+  if (latest) {
+    write("bulletin/latest.txt", plainText(latest, project));
+    write("bulletin/latest.json", JSON.stringify(publicJson(latest), null, 2));
+  }
+
+  const list = bulletins.map((b) => `<li><a href="bulletin/${b.date}.html">${b.date}</a> — ${esc(b.text.en.short)}</li>`).join("");
+  write("archive.html", layout({ project, base: "./", title: `Archive — ${project.name}`, body: `<h1><span lang="my">မှတ်တမ်း</span> · <span lang="en">Archive</span></h1><ul class="archive">${list || "<li>None yet.</li>"}</ul>` }));
+  write("about.html", layout({ project, base: "./", lang: "en", title: `About & sources — ${project.name}`, body: aboutBody(project, config) }));
+  write("library.html", layout({ project, base: "./", title: `Library — ${project.name}`, body: LIBRARY_BODY }));
+  write("upload.html", layout({ project, base: "./", title: `Upload — ${project.name}`, body: UPLOAD_BODY }));
+  write("feed.xml", rss(bulletins, project));
+  write("sw.js", serviceWorker(bulletins, project));
+  write("manifest.webmanifest", JSON.stringify({
+    name: project.name, short_name: project.name, start_url: "./", display: "standalone",
+    background_color: "#fbfaf7", theme_color: "#b4532a", lang: "my", description: project.tagline_en,
+  }));
+  write(".nojekyll", "");
+  return { pages: bulletins.length, outDir };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const r = buildSite();
+  console.log(`Built ${r.pages} bulletin page(s) into ${r.outDir}`);
+}

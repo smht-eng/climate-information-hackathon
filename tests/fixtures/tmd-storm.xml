@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+  <channel>
+    <title>Storm Tracking</title>
+    <link>http://www.tmd.go.th/en/api/xml/storm-tracking</link>
+    <description>Storm Tracking by Thai Meteorological Department</description>
+    <language>en-US</language>
+    <webMaster>webMaster<code>@</code>tmd.go.th</webMaster>
+    <copyright>Copyright 2007, Thai Meteorological Deaprtment</copyright>
+    <pubDate>Sat, 28 Nov 2026 05:44:52 +07:00</pubDate>
+    <lastBuildDate>Sat, 28 Nov 2026 05:44:52 +07:00</lastBuildDate>
+    <ttl>120</ttl>
+    <image>
+      <url>http://www.tmd.go.th/customtheme3/icons/warning.svg</url>
+      <title>Storm Tracking</title>
+      <link>http://www.tmd.go.th/en/api/xml/storm-tracking</link>
+      <width>14</width>
+      <height>14</height>
+      <description>Storm Tracking by Thai Meteorological Department</description>
+    </image>
+    <item>
+      <title>Heavy to very heavy rains in the South No.9 (333/2026)</title>
+      <author>Thai Meteorological Department</author>
+      <description><![CDATA[During 28-30 November 2026, more rain and isolated heavy to very heavy rains are forecast in the lower South. People should beware of heavy to very heavy rains and accumulation that may cause flash floods, overflows and landslides especially along the waterways near foothills and lowlands. People in the South east coast should beware of inshore surges. The rather strong wind forces the waves in the lower Gulf up to be 2 - 3 meters high and above 3 meters high in thundershowers. All ships should proceed with caution and keep off thundershowers. Small boats should keep ashore.
+
+
+
+]]></description>
+    </item>
+    <item>
+      <title>Heavy to very heavy rains in the South No.8 (332/2026)</title>
+      <author>Thai Meteorological Department</author>
+      <description><![CDATA[During 27-30 November 2026, more rain and isolated heavy to very heavy rains are forecast in the lower South. People should beware of heavy to very heavy rains and accumulation that may cause flash floods, overflows and landslides especially along the waterways near foothills and lowlands. People in the South east coast should beware of inshore surges. The rather strong wind forces the waves in the lower Gulf up to be 2 - 3 meters high and above 3 meters high in thundershowers. All ships should proceed with caution and keep off thundershowers. Small boats should keep ashore during 28 – 30 November 2026.
+
+
+
+]]></description>
+    </item>
+    <item>
+      <title>Heavy to very heavy rains in the South No.7 (331/2026)</title>
+      <author>Thai Meteorological Department</author>
+      <description><![CDATA[During 27-30 November 2026, more rain and isolated heavy to very heavy rains are forecast in the lower South. People should beware of heavy to very heavy rains and accumulation that may cause flash floods, overflows and landslides especially along the waterways near foothills and lowlands. ]]></description>
+    </item>
+    <item>
+      <title>Heavy to very heavy rains in the South No.6 (330/2026)</title>
+      <author>Thai Meteorological Department</author>
+      <description><![CDATA[During 27-30 November 2026, more rain and isolated heavy to very heavy rains are forecast in the lower South. People should beware of heavy to very heavy rains and accumulation that may cause flash floods, overflows and landslides especially along the waterways near foothills and lowlands. 
+]]></description>
+    </item>
+    <item>
+      <title>Heavy to very heavy rains in the South No.5 (329/2026)</title>
+      <author>Thai Meteorological Department</author>
+      <description><![CDATA[During 27-30 November 2026, more rain and isolated heavy to very heavy rains are forecast in the lower South. People should beware of heavy to very heavy rains and accumulation that may cause flash floods, overflows and landslides especially along the waterways near foothills and lowlands. ]]></description>
+    </item>
+  </channel>
+</rss>

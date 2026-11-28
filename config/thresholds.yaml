@@ -1,0 +1,42 @@
+# Hazard thresholds. Edit these values to change when a hazard is reported.
+
+heat:
+  caution_apparent_max_c: 40     # "Heat caution"
+  danger_apparent_max_c: 45      # "Heat danger"
+  heatwave_consecutive_days: 3   # days above the location's p90 baseline max temp
+  heatwave_min_max_c: 35         # ...and at least this hot, so a mild cool-season spell is not called a heat wave
+
+rain:
+  heavy_mm: 50                   # "Heavy rain"
+  very_heavy_mm: 100             # "Very heavy rain"
+
+flood:
+  # Daily discharge compared with the point's historical percentiles.
+  watch_percentile: 90
+  warning_percentile: 95
+  severe_percentile: 99
+
+smoke:
+  # Daily mean PM2.5 (US AQI breakpoints), µg/m³.
+  unhealthy_pm25: 55.5
+  very_unhealthy_pm25: 150.5
+
+earthquake:
+  min_magnitude: 4.5             # anywhere in the region box, last 24h
+  near_town_min_magnitude: 3.5   # if within near_town_km of a listed town
+  near_town_km: 50
+
+gdacs:
+  # Report GDACS events at these alert levels touching the region box.
+  alert_levels: [Orange, Red]
+  # Green events are reported only for floods inside the region box.
+  include_green_floods: true
+
+landslide:
+  # Tier 2: observed (72h) + forecast (48h) rain at a hilly location.
+  rain_sum_mm: 150
+
+fire:
+  # Tier 2.
+  ratio_vs_average: 2
+  near_town_km: 10

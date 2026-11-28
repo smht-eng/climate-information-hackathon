@@ -1,0 +1,31 @@
+name: Monthly baselines
+
+on:
+  schedule:
+    # 1st of each month, 20:00 UTC (02:30 MMT), well away from the daily run.
+    - cron: "0 20 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Flood percentiles and climate baselines
+        run: node src/baselines/build.js
+      - name: Save to the repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Monthly baselines $(date +%Y-%m)"
+          git push
