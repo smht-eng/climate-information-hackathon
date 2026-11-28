@@ -16,6 +16,7 @@ export function testConfig() {
     locations: {
       towns: config.locations.towns.filter((t) => ["myitkyina", "bhamo"].includes(t.id)),
       rivers: config.locations.rivers.filter((r) => r.id === "ayeyarwady_myitkyina"),
+      neighbours: config.locations.neighbours.filter((n) => ["ruili", "chiang_rai"].includes(n.id)),
     },
   };
 }

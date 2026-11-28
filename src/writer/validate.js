@@ -19,7 +19,7 @@ export function allowedNumbers(facts) {
     if (Array.isArray(x)) return x.forEach(walk);
     if (typeof x === "object") return Object.values(x).forEach(walk);
   };
-  walk({ date: facts.date, hazards: facts.hazards, overview: facts.overview });
+  walk({ date: facts.date, hazards: facts.hazards, overview: facts.overview, regional: facts.regional, mekong: facts.mekong });
   return set;
 }
 

@@ -31,6 +31,11 @@ fetchers (one per source) ──► rules engine ──► facts JSON ──► 
 | USGS earthquake feed | Earthquakes |
 | GDACS | Major disaster events |
 | Thai Meteorological Department open data | Cross-check along the Thai border (never a forecast for Myanmar towns) |
+| Open-Meteo forecast for 10 places across the border | "Nearby" watch: very heavy rain, extreme heat, damaging wind in Yunnan, Laos, Thailand, NE India, Bangladesh |
+| GloFAS at 3 Mekong points | Daily Mekong status: flow vs. normal for this month, and the 7-day trend |
+| GDACS (wider box) | Tropical cyclones in the Bay of Bengal, Andaman Sea and South China Sea; big disasters in neighbouring countries |
+
+**Mekong and Nearby.** The Mekong points (Golden Triangle, the Myanmar–Laos border, and Jinghong upstream in China) are `group: mekong` entries under `rivers:` in `config/locations.yaml`. Places across the border are under `neighbours:`. Regional items are kept in a separate `regional` list in the facts, shown under "Nearby", and never presented as forecasts for Myanmar towns. GloFAS does not see dam releases in China; for observed Mekong water levels, apply to the Mekong River Commission for an API key (their data API needs one).
 
 ## Setup
 
@@ -38,7 +43,7 @@ Needs **Node.js 20+**.
 
 ```bash
 npm install
-npm test                      # 41 tests, all offline (saved sample responses)
+npm test                      # 50 tests, all offline (saved sample responses)
 npm run baselines             # monthly job: flood percentiles + climate baselines (slow, ~20 min)
 npm run bulletin              # today's bulletin -> bulletins/YYYY-MM-DD.json (+ audio/ if TTS is set up)
 npm run site                  # build dist/
@@ -92,7 +97,8 @@ GloFAS is a ~5 km global model built for larger rivers; it can miss flash floods
 ## What's not built yet
 
 - **Tier 2 sources:** NASA FIRMS fire hotspots, NASA LHASA landslide nowcast, NASA GPM IMERG observed rain, ReliefWeb reports. Rules for landslide and fire are in `config/thresholds.yaml`; fetchers need keys.
-- **Tier 3 sources:** Google Flood Forecasting API, Myanmar DMH scraper, ERA5-Land via Earth Engine.
+- **Tier 3 sources:** Google Flood Forecasting API, Myanmar DMH scraper, ERA5-Land via Earth Engine, Mekong River Commission observed water levels (needs an MRC API key).
+- **Official warnings from neighbouring weather services:** the WMO/IFRC Alert Hub CAP feeds for Myanmar, Thailand, Laos, Bangladesh and India exist but currently only hold a 2015 test message, so they are not used.
 - **Research library, uploads and editor tools:** the Library and Upload pages are placeholders. They need a backend (the brief suggests Supabase: Postgres, Storage, Auth with editor roles) for the pending/verified queue, PDF metadata stripping, malware scanning and the edit log.
 - **Editor review window** (draft at 06:15, auto-publish at 07:00 unless held): needs the editor backend. The pipeline already refuses to overwrite a bulletin marked `edited_by_human` or `held`.
 - **Burmese review:** the Burmese labels, actions and page text were drafted by an AI and need a native speaker's review. Burmese place names should be checked against MIMU place-name data.

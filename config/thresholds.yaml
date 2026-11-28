@@ -10,6 +10,21 @@ rain:
   heavy_mm: 50                   # "Heavy rain"
   very_heavy_mm: 100             # "Very heavy rain"
 
+wind:
+  damaging_gust_kmh: 75          # "Damaging wind" (also used for neighbours)
+
+river_status:
+  # Today's flow compared with the median flow for this month (Mekong points).
+  much_lower: 0.5
+  lower: 0.8
+  higher: 1.25
+  much_higher: 1.75
+
+cyclone:
+  # Report any tropical cyclone in the regional box; say "near Myanmar" when
+  # the storm centre is within this distance of a listed town.
+  near_km: 800
+
 flood:
   # Daily discharge compared with the point's historical percentiles.
   watch_percentile: 90

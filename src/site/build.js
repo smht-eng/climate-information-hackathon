@@ -74,6 +74,31 @@ function shareBlock(b, project, lang, url) {
 </div>`;
 }
 
+const STATUS_EN = { much_lower: "much lower than usual", lower: "lower than usual", normal: "normal", higher: "higher than usual", much_higher: "much higher than usual" };
+
+function mekongCard(b) {
+  const m = b.facts.mekong ?? [];
+  if (!m.length) return "";
+  const rows = m.map((r) => `<tr><td>${esc(r.location.name_en)}<br><span lang="my">${esc(r.location.name_my)}</span></td><td>${esc(r.values.discharge_m3s)} m³/s</td><td>${esc(r.values.normal_m3s)} m³/s</td><td>${esc(r.values.percent_of_normal)}% · ${esc(STATUS_EN[r.status])}</td><td>${esc(r.trend)}</td></tr>`).join("");
+  return `<h2><span lang="my">မဲခေါင်မြစ်</span> · <span lang="en">Mekong</span></h2>
+<div class="card"><table><thead><tr><th>Point</th><th>Flow today</th><th>Normal this month</th><th>Compared with normal</th><th>Next 7 days</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="meta" lang="en">GloFAS river model. It does not know about dam releases upstream in China, which can change levels quickly. "Normal" is the median daily flow for this month since 1984.</p></div>`;
+}
+
+function regionalTable(b) {
+  const rs = b.facts.regional ?? [];
+  if (!rs.length) return "";
+  const rows = rs.map((h) => {
+    const where = h.location ? `${esc(h.location.name_en)}, ${esc(h.location.country_en)}<br><span class="meta">next to ${esc(h.location.next_to)}</span>` : esc(h.values?.country ?? "");
+    const v = Object.entries(h.values ?? {}).filter(([k, x]) => x != null && typeof x !== "object" && !/_my$|country/.test(k)).map(([k, x]) => `${esc(k.replace(/_/g, " "))}: ${esc(x)}`).join("<br>");
+    const link = h.link ? ` <a href="${esc(h.link)}" rel="noopener">details</a>` : "";
+    return `<tr><td>${esc(LABELS[h.level]?.en ?? h.level)}${link}<br><span lang="my">${esc(LABELS[h.level]?.my ?? "")}</span></td><td>${where}</td><td>${esc(h.day ?? "")}</td><td>${v}</td></tr>`;
+  }).join("");
+  return `<h2><span lang="my">အနီးနားဒေသ</span> · <span lang="en">Nearby: storms and severe weather</span></h2>
+<div class="card"><table><thead><tr><th>What</th><th>Where</th><th>Day</th><th>Values</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="meta" lang="en">Cyclones in the Bay of Bengal, Andaman Sea and South China Sea, and severe weather just across the border. These are not forecasts for Myanmar towns.</p></div>`;
+}
+
 function hazardTable(b) {
   const hs = b.facts.hazards;
   if (!hs.length) return "";
@@ -121,6 +146,8 @@ ${shareBlock(b, project, "en", url)}
 
 <p class="meta"><a href="${base}bulletin/${b.date}.txt">Plain text</a> · <a href="${base}bulletin/${b.date}.json">JSON</a></p>
 ${hazardTable(b)}
+${mekongCard(b)}
+${regionalTable(b)}
 ${sourcesBlock(b)}`;
 }
 
@@ -151,7 +178,7 @@ ${bad}`;
 function publicJson(b) {
   // Everything except raw facts internals that are not useful to re-publishers.
   const { facts, ...rest } = b;
-  return { ...rest, hazards: facts.hazards, overview: facts.overview };
+  return { ...rest, hazards: facts.hazards, overview: facts.overview, mekong: facts.mekong ?? [], regional: facts.regional ?? [] };
 }
 
 function rss(bulletins, project) {
@@ -182,9 +209,10 @@ function aboutBody(project, config) {
 <p>${esc(project.name)} publishes a short daily climate and disaster bulletin for northern and eastern Myanmar at 07:00 Myanmar Time, in Burmese and English, with every source listed underneath so anyone can check it. It is an independent community project, not a government or official agency.</p>
 
 <h2>What it covers</h2>
-<p>Every day: heat, rain and river floods. Only when they cross a threshold: smoke and haze, and earthquakes. Landslide risk, fire hotspots and observed rainfall will be added when those data sources are connected.</p>
+<p>Every day: heat, rain, damaging wind and river floods, and the state of the Mekong along Myanmar's border. Only when they cross a threshold: smoke and haze, and earthquakes. Landslide risk, fire hotspots and observed rainfall will be added when those data sources are connected.</p>
 <p>Towns: ${towns}.</p>
 <p>River points: ${rivers}.</p>
+<p><b>Nearby:</b> tropical cyclones in the Bay of Bengal, Andaman Sea and South China Sea (from GDACS), major disasters in neighbouring countries, Thai Meteorological Department warnings for the border, and forecasts of very heavy rain, extreme heat or damaging wind just across the border in ${config.locations.neighbours?.map((n) => `${esc(n.name_en)} (${esc(n.country_en)})`).join(", ") ?? ""}. These are shown separately and are never presented as forecasts for Myanmar towns.</p>
 
 <h2>How warnings are decided</h2>
 <ul>
@@ -197,7 +225,7 @@ function aboutBody(project, config) {
 </ul>
 
 <h2>Limits</h2>
-<p>River flood forecasts come from GloFAS, a global model with ~5 km cells built for larger rivers. It can miss flash floods in small mountain streams, so watch heavy-rain warnings in hilly areas. Air quality comes from a ~45 km global model. Forecasts can be wrong: always check local conditions and listen to trusted local leaders.</p>
+<p>River flood forecasts come from GloFAS, a global model with ~5 km cells built for larger rivers. It can miss flash floods in small mountain streams, so watch heavy-rain warnings in hilly areas. On the Mekong it does not know about dam releases upstream in China, which can raise or drop the river quickly; check the Mekong River Commission for observed water levels. Air quality comes from a ~45 km global model. Forecasts can be wrong: always check local conditions and listen to trusted local leaders.</p>
 <p>The bulletin text is written automatically from the data. If an AI writer is used, it only receives the day's facts and every number it writes is checked against those facts. A badge shows when a person has reviewed or edited a bulletin.</p>
 
 <h2>Data sources and licences</h2>
@@ -213,6 +241,7 @@ function aboutBody(project, config) {
 <h2>Learn more</h2>
 <ul>
 <li><a href="https://sites.research.google/floods/">Google Flood Hub</a> (river flood map)</li>
+<li><a href="https://monitoring.mrcmekong.org/">Mekong River Commission near real-time monitoring</a> (observed Mekong water levels)</li>
 <li><a href="https://landslides.nasa.gov/viewer">NASA Landslide Viewer</a></li>
 <li><a href="https://firms.modaps.eosdis.nasa.gov/map/">NASA FIRMS fire map</a></li>
 <li><a href="https://servir.adpc.net/">ADPC / SERVIR Southeast Asia</a></li>

@@ -7,7 +7,7 @@
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
-import { loadConfig, rootPath } from "../lib/config.js";
+import { loadConfig, rootPath, readJsonIfExists } from "../lib/config.js";
 import { httpGetJson } from "../lib/http.js";
 
 const percentile = (sorted, p) => {
@@ -77,22 +77,40 @@ async function buildClimate({ project, locations }) {
 
 // GloFAS cells are ~0.05°. Test the 3x3 neighbourhood of each river point and
 // keep the cell with the highest mean discharge (that's the modelled river).
-const OFFSETS = [-0.05, 0, 0.05];
+// Grid offsets from -radius to +radius in 0.05° steps (default 3x3).
+export function snapOffsets(radius = 0.05) {
+  const n = Math.round(radius / 0.05);
+  return Array.from({ length: 2 * n + 1 }, (_, i) => round1x((i - n) * 0.05));
+}
 
 export function floodPercentiles(discharge) {
   const s = discharge.filter((x) => x != null).sort((a, b) => a - b);
   return { p90: round1(percentile(s, 90)), p95: round1(percentile(s, 95)), p99: round1(percentile(s, 99)), mean: round1(mean(s)), n: s.length };
 }
 
-async function buildFlood({ project, locations }) {
+// Median daily flow for each calendar month ("01".."12").
+export function monthlyMedians(dates, discharge) {
+  const byMonth = {};
+  dates.forEach((d, i) => {
+    if (discharge[i] == null) return;
+    (byMonth[d.slice(5, 7)] ??= []).push(discharge[i]);
+  });
+  return Object.fromEntries(Object.entries(byMonth).sort().map(([m, v]) => [m, round1(percentile(v.sort((a, b) => a - b), 50))]));
+}
+
+async function buildFlood({ project, locations }, only = null) {
   const end = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
   const snapStart = new Date(Date.now() - 366 * 86400000).toISOString().slice(0, 10);
   const opts = { timeoutMs: 180000, retries: 4 };
-  const points = {};
-  for (const river of locations.rivers) {
-    // 1) Snap: one year of history for the 3x3 neighbourhood (cheap request).
+  // Keep existing points when recomputing only some of them.
+  const existing = only ? readJsonIfExists("data/flood-thresholds.json", { points: {} }) : { points: {} };
+  const points = { ...existing.points };
+  const rivers = locations.rivers.filter((r) => !only || r.id === only || r.group === only);
+  for (const river of rivers) {
+    // 1) Snap: one year of history for the neighbourhood (cheap request).
     const cells = [];
-    for (const dy of OFFSETS) for (const dx of OFFSETS) cells.push([round1x(river.lat + dy), round1x(river.lon + dx)]);
+    const offsets = snapOffsets(river.snap_radius);
+    for (const dy of offsets) for (const dx of offsets) cells.push([round1x(river.lat + dy), round1x(river.lon + dx)]);
     const snap = new URLSearchParams({
       latitude: cells.map((c) => c[0]).join(","),
       longitude: cells.map((c) => c[1]).join(","),
@@ -113,7 +131,7 @@ async function buildFlood({ project, locations }) {
     });
     const body = await httpGetJson(`https://flood-api.open-meteo.com/v1/flood?${full}`, opts);
     const stats = floodPercentiles(body.daily.river_discharge);
-    points[river.id] = { lat: best.lat, lon: best.lon, ...stats };
+    points[river.id] = { lat: best.lat, lon: best.lon, ...stats, monthly_median: monthlyMedians(body.daily.time, body.daily.river_discharge) };
     console.log(`flood percentiles: ${river.id} at ${best.lat},${best.lon} mean ${stats.mean} p95 ${stats.p95}`);
   }
   mkdirSync(rootPath("data"), { recursive: true });
@@ -127,6 +145,7 @@ const round1x = (x) => Math.round(x * 1000) / 1000;
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const what = process.argv[2] ?? "all";
   const config = loadConfig();
-  if (what === "all" || what === "flood") await buildFlood(config);
+  // `flood <id|group>` recomputes only that point or group (e.g. `flood mekong`).
+  if (what === "all" || what === "flood") await buildFlood(config, process.argv[3] ?? null);
   if (what === "all" || what === "climate") await buildClimate(config);
 }

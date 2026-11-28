@@ -17,7 +17,8 @@ export async function httpGet(url, { timeoutMs = 45000, retries = 3, headers = {
       if (!res.ok) {
         const body = await res.text();
         const err = new Error(`HTTP ${res.status}: ${body.slice(0, 200)}`);
-        err.noRetry = true;
+        // Some servers (e.g. GDACS) report their own timeouts as 4xx; retry those.
+        err.noRetry = !/timeout|timed out/i.test(body);
         throw err;
       }
       return await res.text();

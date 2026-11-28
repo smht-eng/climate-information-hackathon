@@ -21,31 +21,38 @@ const ROUTES = [
   ["www.tmd.go.th", "tmd-storm.xml", "tmd"],
 ];
 
+const NEIGHBOUR_LAT = String(config.locations.neighbours[0].lat);
+
 function fakeGet(failId = null) {
   return async (url) => {
-    const host = new URL(url).host;
-    const route = ROUTES.find(([h]) => h === host);
+    const u = new URL(url);
+    const route = ROUTES.find(([h]) => h === u.host);
     if (!route) throw new Error(`unexpected URL ${url}`);
-    if (route[2] === failId) throw new Error("simulated outage");
+    // Same host for Myanmar and neighbour forecasts; tell them apart by latitude.
+    const id = route[2] === "openmeteo_forecast" && u.searchParams.get("latitude").startsWith(NEIGHBOUR_LAT) ? "regional_forecast" : route[2];
+    if (id === failId) throw new Error("simulated outage");
     return fixture(route[1]);
   };
 }
 
 const run = (failId) => createBulletin({ today, config, get: fakeGet(failId), audio: false, writeOpts: { hasKey: false }, log: () => {} });
 
-test("all sources up: bulletin publishes with all six sources", async () => {
+const SOURCE_IDS = ["openmeteo_forecast", "openmeteo_flood", "openmeteo_air", "usgs", "gdacs", "tmd", "regional_forecast"];
+
+test("all sources up: bulletin publishes with all sources", async () => {
   const b = await run(null);
   assert.equal(b.status, "published");
-  assert.equal(b.sources.length, 6);
+  assert.equal(b.sources.length, SOURCE_IDS.length);
   assert.equal(b.sources_unavailable.length, 0);
   assert.ok(b.text.en.short && b.text.my.short && b.text.en.long && b.text.my.long);
+  assert.ok(Array.isArray(b.facts.regional) && Array.isArray(b.facts.mekong));
 });
 
-for (const id of ["openmeteo_forecast", "openmeteo_flood", "openmeteo_air", "usgs", "gdacs", "tmd"]) {
+for (const id of SOURCE_IDS) {
   test(`bulletin still publishes when ${id} fails, and says so`, async () => {
     const b = await run(id);
     assert.equal(b.status, "published");
-    assert.equal(b.sources.length, 5);
+    assert.equal(b.sources.length, SOURCE_IDS.length - 1);
     assert.equal(b.sources_unavailable.length, 1);
     assert.match(b.sources_unavailable[0].error, /simulated outage/);
     assert.ok(b.text.en.short.length > 0 && b.text.my.short.length > 0);

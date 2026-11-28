@@ -10,14 +10,18 @@ const r1 = (x) => (x == null ? null : Math.round(x * 10) / 10);
 
 // Higher rank = more serious. Used to order hazards (lead with the worst).
 const RANK = {
-  flood_severe: 5, earthquake_major: 5, gdacs_red: 5,
-  heat_danger: 4, rain_very_heavy: 4, flood_warning: 4, smoke_very_unhealthy: 4, earthquake_strong: 4, gdacs_orange: 4,
-  heatwave: 3, flood_watch: 3, smoke_unhealthy: 3, earthquake: 3,
+  flood_severe: 5, earthquake_major: 5, gdacs_red: 5, cyclone_red: 5,
+  heat_danger: 4, rain_very_heavy: 4, flood_warning: 4, smoke_very_unhealthy: 4, earthquake_strong: 4, gdacs_orange: 4, cyclone_orange: 4,
+  cyclone_green: 3,
+  heatwave: 3, flood_watch: 3, smoke_unhealthy: 3, earthquake: 3, wind_damaging: 3,
   heat_caution: 2, rain_heavy: 2, gdacs_green: 2,
 };
 
 function place(loc) {
-  return { id: loc.id, name_en: loc.name_en, name_my: loc.name_my, state_en: loc.state_en, state_my: loc.state_my };
+  const p = { id: loc.id, name_en: loc.name_en, name_my: loc.name_my, state_en: loc.state_en, state_my: loc.state_my };
+  if (loc.country_en) Object.assign(p, { country_en: loc.country_en, country_my: loc.country_my, next_to: loc.next_to });
+  if (loc.short_en) Object.assign(p, { short_en: loc.short_en, short_my: loc.short_my });
+  return p;
 }
 
 // --- Heat and rain (Open-Meteo forecast, two models) -----------------------
@@ -38,20 +42,23 @@ function modelAgreement(mainVal, checkVal, steps) {
   return { level, confidence: a && b ? "high" : "medium", main_crosses: !!a };
 }
 
-function heatAndRain(forecast, ctx) {
-  const { locations, thresholds, project, today, tmdRainTowns } = ctx;
+// places: Myanmar towns, or neighbours (regional: true -> no heat caution,
+// no heat wave, no TMD cross-check; those are for Myanmar towns only).
+function heatAndRain(forecast, ctx, places = ctx.locations.towns, { regional = false } = {}) {
+  const { thresholds, project, today, tmdRainTowns } = ctx;
   const [main, check] = project.forecast.models;
   const days = [today, addDays(today, 1)];
   const out = [];
   const heatSteps = [
     [thresholds.heat.danger_apparent_max_c, "heat_danger"],
-    [thresholds.heat.caution_apparent_max_c, "heat_caution"],
+    ...(regional ? [] : [[thresholds.heat.caution_apparent_max_c, "heat_caution"]]),
   ];
   const rainSteps = [
     [thresholds.rain.very_heavy_mm, "rain_very_heavy"],
     [thresholds.rain.heavy_mm, "rain_heavy"],
   ];
-  for (const town of locations.towns) {
+  const windSteps = [[thresholds.wind?.damaging_gust_kmh ?? 75, "wind_damaging"]];
+  for (const town of places) {
     const v = forecast.values[town.id];
     if (!v) continue;
     const M = v.models[main];
@@ -59,6 +66,15 @@ function heatAndRain(forecast, ctx) {
     for (const day of days) {
       const i = v.dates.indexOf(day);
       if (i < 0) continue;
+      const wind = modelAgreement(M.wind_gusts_10m_max?.[i], C.wind_gusts_10m_max?.[i], windSteps);
+      if (wind) {
+        out.push({
+          type: "wind", level: wind.level, confidence: wind.confidence, day,
+          location: place(town),
+          values: { gust_kmh: r0(wind.main_crosses ? M.wind_gusts_10m_max[i] : C.wind_gusts_10m_max[i]) },
+          model: wind.main_crosses ? main : check,
+        });
+      }
       const heat = modelAgreement(M.apparent_temperature_max?.[i], C.apparent_temperature_max?.[i], heatSteps);
       if (heat) {
         out.push({
@@ -74,7 +90,7 @@ function heatAndRain(forecast, ctx) {
       const rain = modelAgreement(M.precipitation_sum?.[i], C.precipitation_sum?.[i], rainSteps);
       if (rain) {
         let confidence = rain.confidence;
-        const crossChecked = confidence === "medium" && tmdRainTowns.has(town.id);
+        const crossChecked = !regional && confidence === "medium" && tmdRainTowns.has(town.id);
         if (crossChecked) confidence = "high";
         out.push({
           type: "rain", level: rain.level, confidence, day,
@@ -89,7 +105,7 @@ function heatAndRain(forecast, ctx) {
       }
     }
     // Heat wave: max temp above the location's p90 baseline on N+ consecutive forecast days.
-    const baseline = ctx.baselines[town.id];
+    const baseline = regional ? null : ctx.baselines[town.id];
     if (baseline) {
       const need = thresholds.heat.heatwave_consecutive_days;
       const above = (model) =>
@@ -224,18 +240,71 @@ function earthquakes(usgs, ctx) {
 
 // --- GDACS -----------------------------------------------------------------
 
+function nearestTown(lat, lon, towns) {
+  let best = null;
+  for (const t of towns) {
+    const km = haversineKm(lat, lon, t.lat, t.lon);
+    if (!best || km < best.km) best = { town: t, km };
+  }
+  return best;
+}
+
+// Returns { local: hazards inside Myanmar, regional: events in the wider area }.
 function gdacsEvents(gdacs, ctx) {
-  const { thresholds } = ctx;
-  return gdacs.values.events
-    .filter((e) => thresholds.gdacs.alert_levels.includes(e.alertlevel) ||
-      (thresholds.gdacs.include_green_floods && e.type === "FL" && e.in_region))
-    .map((e) => ({
-      type: "gdacs", level: `gdacs_${e.alertlevel.toLowerCase()}`, confidence: "high",
-      day: e.from?.slice(0, 10),
-      location: null,
-      values: { event_type: e.type_name, alert: e.alertlevel, name: e.name, country: e.country },
-      link: e.url,
-    }));
+  const { thresholds, locations } = ctx;
+  const local = [];
+  const regional = [];
+  for (const e of gdacs.values.events) {
+    const inMyanmar = e.in_region || e.affects_myanmar;
+    const near = nearestTown(e.lat, e.lon, locations.towns);
+    const base = {
+      level: `gdacs_${String(e.alertlevel).toLowerCase()}`, confidence: "high",
+      day: e.from?.slice(0, 10), link: e.url,
+      values: {
+        event_type: e.type_name, alert: e.alertlevel, name: e.name, country: e.country,
+        severity: e.severity, distance_km: r0(near?.km), nearest_town_en: near?.town.name_en, nearest_town_my: near?.town.name_my,
+      },
+    };
+    if (e.type === "TC") {
+      // Every tropical cyclone in the regional box is worth knowing about.
+      const close = near && near.km <= (thresholds.cyclone?.near_km ?? 800);
+      regional.push({ ...base, type: "cyclone", level: `cyclone_${String(e.alertlevel).toLowerCase()}`, location: null, near_myanmar: !!close });
+      if (inMyanmar) local.push({ ...base, type: "cyclone", level: `cyclone_${String(e.alertlevel).toLowerCase()}`, location: near ? place(near.town) : null });
+      continue;
+    }
+    const big = thresholds.gdacs.alert_levels.includes(e.alertlevel);
+    if (inMyanmar && (big || (thresholds.gdacs.include_green_floods && e.type === "FL"))) {
+      local.push({ ...base, type: "gdacs", location: null });
+    } else if (!inMyanmar && big) {
+      regional.push({ ...base, type: "gdacs", location: null });
+    }
+  }
+  return { local, regional };
+}
+
+// --- Mekong status (flow vs. normal for this month) --------------------------
+
+function riverStatus(flood, ctx) {
+  const { locations, thresholds, floodThresholds, today } = ctx;
+  const s = thresholds.river_status ?? { much_lower: 0.5, lower: 0.8, higher: 1.25, much_higher: 1.75 };
+  const out = [];
+  for (const river of locations.rivers.filter((r) => r.group === "mekong")) {
+    const v = flood.values[river.id];
+    const median = floodThresholds?.points?.[river.id]?.monthly_median?.[today.slice(5, 7)];
+    const i = v?.dates.indexOf(today) ?? -1;
+    if (!v || i < 0 || !median) continue;
+    const q = v.river_discharge[i];
+    const ratio = q / median;
+    const status = ratio < s.much_lower ? "much_lower" : ratio < s.lower ? "lower" : ratio > s.much_higher ? "much_higher" : ratio > s.higher ? "higher" : "normal";
+    // Trend over the forecast: compare the last forecast day with today.
+    const last = v.river_discharge[v.river_discharge.length - 1];
+    const trend = last > q * 1.1 ? "rising" : last < q * 0.9 ? "falling" : "steady";
+    out.push({
+      location: place(river), status, trend,
+      values: { discharge_m3s: r0(q), normal_m3s: r0(median), percent_of_normal: r0(ratio * 100) },
+    });
+  }
+  return out;
 }
 
 // --- Main ------------------------------------------------------------------
@@ -269,22 +338,35 @@ export function buildFacts(results, config, { today, now = new Date(), baselines
   }
   if (ok("openmeteo_air")) hazards.push(...smoke(ok("openmeteo_air"), ctx));
   if (ok("usgs")) hazards.push(...earthquakes(ok("usgs"), ctx));
-  if (ok("gdacs")) hazards.push(...gdacsEvents(ok("gdacs"), ctx));
+  const regionalRaw = [];
+  if (ok("gdacs")) {
+    const g = gdacsEvents(ok("gdacs"), ctx);
+    hazards.push(...g.local);
+    regionalRaw.push(...g.regional);
+  }
+  if (ok("regional_forecast")) {
+    regionalRaw.push(...heatAndRain(ok("regional_forecast"), ctx, locations.neighbours ?? [], { regional: true }));
+  }
+  const mekong = ok("openmeteo_flood") ? riverStatus(ok("openmeteo_flood"), ctx) : [];
 
   // Keep only each location's worst level per hazard type, then sort.
-  const best = new Map();
-  for (const h of hazards) {
-    const key = `${h.type}:${h.location?.id ?? h.link ?? h.level}`;
-    const prev = best.get(key);
-    const score = (x) => RANK[x.level] * 10 + (x.confidence === "high" ? 1 : 0) - (x.day > today ? 0.5 : 0);
-    if (!prev || score(h) > score(prev)) best.set(key, h);
-  }
-  const finalHazards = [...best.values()]
-    .map((h) => ({ ...h, rank: RANK[h.level] ?? 1 }))
-    .sort((a, b) =>
-      b.rank - a.rank ||
-      (b.confidence === "high") - (a.confidence === "high") ||
-      String(a.day).localeCompare(String(b.day)));
+  const finalize = (list) => {
+    const best = new Map();
+    for (const h of list) {
+      const key = `${h.type}:${h.location?.id ?? h.link ?? h.level}`;
+      const prev = best.get(key);
+      const score = (x) => (RANK[x.level] ?? 1) * 10 + (x.confidence === "high" ? 1 : 0) - (x.day > today ? 0.5 : 0);
+      if (!prev || score(h) > score(prev)) best.set(key, h);
+    }
+    return [...best.values()]
+      .map((h) => ({ ...h, rank: RANK[h.level] ?? 1 }))
+      .sort((a, b) =>
+        b.rank - a.rank ||
+        (b.confidence === "high") - (a.confidence === "high") ||
+        String(a.day).localeCompare(String(b.day)));
+  };
+  const finalHazards = finalize(hazards);
+  const regional = finalize(regionalRaw);
 
   // Calm-day overview: hottest and wettest town today (main model).
   let overview = null;
@@ -319,6 +401,16 @@ export function buildFacts(results, config, { today, now = new Date(), baselines
     region_my: "မြန်မာနိုင်ငံ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်း",
     hazards: finalHazards,
     overview,
+    // Wider area: cyclones at sea, disasters and severe weather in neighbouring
+    // countries, and Thai warnings for the border. Never mixed into `hazards`.
+    regional: [
+      ...regional,
+      ...(tmd?.values.warnings ?? []).map((w) => ({
+        type: "tmd_warning", level: "tmd_warning", confidence: "high", day: today, location: null,
+        values: { title: w.title, valid_until: w.valid_until }, link: tmd.values.warnings_url, rank: 2,
+      })),
+    ],
+    mekong,
     cross_checks: tmd ? { tmd_border_forecast: tmd.values.provinces.map((p) => ({ province: p.name, next_to: p.next_to, today: p.days.find((d) => d.date === today) ?? null })), tmd_warnings: tmd.values.warnings } : null,
     notes,
     sources_used: sources.filter((s) => s.status === "ok"),

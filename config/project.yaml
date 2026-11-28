@@ -17,6 +17,14 @@ bbox:
   east: 101.5
   north: 28.5
 
+# Wider box for tropical cyclones and big disasters that could affect
+# Myanmar: Bay of Bengal, Andaman Sea, South China Sea and neighbours.
+regional_bbox:
+  west: 78
+  south: 0
+  east: 125
+  north: 32
+
 # Turn sources on or off. Tier 2/3 sources stay off until their keys arrive.
 sources:
   openmeteo_forecast: true
@@ -25,6 +33,7 @@ sources:
   usgs: true
   gdacs: true
   tmd: true
+  regional_forecast: true   # heavy rain / heat / wind just across the border
   # Tier 2 (not built yet)
   firms: false
   lhasa: false

@@ -29,6 +29,8 @@ Rules:
 - Give one practical action per hazard type. Prefer the wording in "actions" below; keep actions free of numbers.
 - Hazards with "confidence": "medium" are uncertain: say "possible" (Burmese: ဖြစ်နိုင်ခြေ).
 - If "hazards" is empty, write a short calm summary ("No warnings today...") using "overview".
+- In the long texts, after the Myanmar hazards, add one line on the Mekong ("mekong": flow compared with normal for this month, and the trend), then a "Nearby" part for "regional" items (cyclones at sea, severe weather just across the border). Keep Myanmar first. Never present a neighbouring country's forecast as a forecast for a Myanmar town.
+- Mention a regional item in the short texts only if it is a cyclone with "near_myanmar": true.
 - Burmese: plain, everyday Burmese in Myanmar Unicode (never Zawgyi). Use the Burmese place names from the JSON (name_my). Burmese or Latin digits are both fine.
 - English: plain words, short sentences.
 - Do not add a disclaimer or a sources list; those are added separately.
@@ -49,6 +51,8 @@ export function factsForModel(facts) {
     region_my: facts.region_my,
     hazards: facts.hazards.map(({ type, level, confidence, day, location, values }) => ({ type, level, confidence, day, location, values })),
     overview: facts.overview,
+    mekong: facts.mekong ?? [],
+    regional: (facts.regional ?? []).map(({ type, level, confidence, day, location, values, near_myanmar }) => ({ type, level, confidence, day, location, values, near_myanmar })),
     sources_unavailable: facts.sources_unavailable.map((s) => s.source_name),
   };
 }

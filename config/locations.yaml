@@ -168,3 +168,55 @@ rivers:
     state_my: ကယား (ကရင်နီ)
     lat: 19.68
     lon: 97.21
+
+  # Mekong along Myanmar's border (group: mekong). These also get a daily
+  # "compared with normal for this month" status. snap_radius (degrees) lets
+  # the baseline job search further for the modelled main stem.
+  - id: mekong_golden_triangle
+    group: mekong
+    name_en: Mekong at the Golden Triangle (near Tachileik)
+    name_my: ရွှေတြိဂံ (တာချီလိတ် အနီး) မဲခေါင်မြစ်
+    short_en: Golden Triangle
+    short_my: ရွှေတြိဂံ
+    state_en: Eastern Shan
+    state_my: ရှမ်းအရှေ့
+    lat: 20.355
+    lon: 100.083
+    snap_radius: 0.1
+  - id: mekong_xieng_kok
+    group: mekong
+    name_en: Mekong on the Myanmar–Laos border (near Xieng Kok)
+    name_my: မြန်မာ-လာအို နယ်စပ် (ရှဲန်ကော့ အနီး) မဲခေါင်မြစ်
+    short_en: Myanmar–Laos border
+    short_my: မြန်မာ-လာအို နယ်စပ်
+    state_en: Eastern Shan
+    state_my: ရှမ်းအရှေ့
+    lat: 20.98
+    lon: 100.65
+    snap_radius: 0.15
+    verify: Approximate; the baseline job snaps it to the modelled main stem.
+  - id: mekong_jinghong
+    group: mekong
+    name_en: Mekong (Lancang) at Jinghong, China, upstream
+    name_my: တရုတ်နိုင်ငံ ကျိန်းဟုန် (အထက်ပိုင်း) မဲခေါင်မြစ်
+    short_en: Jinghong (China, upstream)
+    short_my: ကျိန်းဟုန် (တရုတ်၊ အထက်ပိုင်း)
+    state_en: Yunnan (China)
+    state_my: ယူနန် (တရုတ်)
+    lat: 22.015
+    lon: 100.798
+    snap_radius: 0.1
+
+# Places just across the border, for the "Nearby" regional watch. Their
+# forecasts are reported separately and never mixed with Myanmar towns.
+neighbours:
+  - { id: ruili, name_en: Ruili, name_my: ရွှေလီ, country_en: China (Yunnan), country_my: တရုတ် (ယူနန်), next_to: Muse, lat: 24.013, lon: 97.851, verify: approximate }
+  - { id: tengchong, name_en: Tengchong, name_my: တိန်ချုံး, country_en: China (Yunnan), country_my: တရုတ် (ယူနန်), next_to: Kachin, lat: 25.020, lon: 98.497, verify: approximate }
+  - { id: jinghong, name_en: Jinghong, name_my: ကျိန်းဟုန်, country_en: China (Yunnan), country_my: တရုတ် (ယူနန်), next_to: Kengtung, lat: 22.015, lon: 100.798 }
+  - { id: luang_namtha, name_en: Luang Namtha, name_my: လွမ်ငမ်းသာ, country_en: Laos, country_my: လာအို, next_to: eastern Shan, lat: 20.949, lon: 101.402 }
+  - { id: chiang_rai, name_en: Chiang Rai, name_my: ချင်းရိုင်, country_en: Thailand, country_my: ထိုင်း, next_to: Tachileik, lat: 19.909, lon: 99.833 }
+  - { id: mae_hong_son, name_en: Mae Hong Son, name_my: မယ်ဟောင်ဆောင်, country_en: Thailand, country_my: ထိုင်း, next_to: Kayah (Karenni), lat: 19.300, lon: 97.969 }
+  - { id: mae_sot, name_en: Mae Sot, name_my: မဲဆောက်, country_en: Thailand, country_my: ထိုင်း, next_to: Myawaddy, lat: 16.717, lon: 98.567 }
+  - { id: imphal, name_en: Imphal, name_my: အင်ဖော, country_en: India (Manipur), country_my: အိန္ဒိယ (မဏိပူ), next_to: Sagaing, lat: 24.808, lon: 93.944 }
+  - { id: aizawl, name_en: Aizawl, name_my: အိုင်ဇောလ်, country_en: India (Mizoram), country_my: အိန္ဒိယ (မီဇိုရမ်), next_to: Chin, lat: 23.729, lon: 92.718 }
+  - { id: coxs_bazar, name_en: "Cox's Bazar", name_my: ကော့စ်ဘဇား, country_en: Bangladesh, country_my: ဘင်္ဂလားဒေ့ရှ်, next_to: Rakhine coast, lat: 21.440, lon: 92.010 }

@@ -8,9 +8,10 @@ import * as air from "./openmeteo-air.js";
 import * as usgs from "./usgs.js";
 import * as gdacs from "./gdacs.js";
 import * as tmd from "./tmd.js";
+import * as regional from "./openmeteo-regional.js";
 
 // Tier 1. Tier 2/3 fetchers get added here behind their config flags.
-export const FETCHERS = [forecast, flood, air, usgs, gdacs, tmd];
+export const FETCHERS = [forecast, flood, air, usgs, gdacs, tmd, regional];
 
 const SOURCE_NAMES = {
   openmeteo_forecast: "Open-Meteo",
@@ -19,6 +20,7 @@ const SOURCE_NAMES = {
   usgs: "USGS Earthquake Hazards Program",
   gdacs: "GDACS (UN / EU Joint Research Centre)",
   tmd: "Thai Meteorological Department (TMD)",
+  regional_forecast: "Open-Meteo (neighbouring areas)",
 };
 
 async function runOne(f, config, { get, today }) {

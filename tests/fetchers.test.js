@@ -63,10 +63,13 @@ test("USGS: only events inside the region box", () => {
   assert.ok(raw.features.length > r.values.events.length);
 });
 
-test("GDACS: keeps only events touching Myanmar or the region box", () => {
+test("GDACS: keeps only events touching Myanmar or the wider regional box", () => {
   const r = gdacs.parse(fixture("gdacs.json"), config, meta);
   common(r);
-  for (const e of r.values.events) assert.ok(e.in_region || e.country?.includes("Myanmar"));
+  const w = config.project.regional_bbox;
+  for (const e of r.values.events) {
+    assert.ok(e.affects_myanmar || (e.lat >= w.south && e.lat <= w.north && e.lon >= w.west && e.lon <= w.east));
+  }
   const fake = { features: [{ geometry: { coordinates: [97.4, 25.4] }, properties: { eventtype: "FL", eventid: 1, name: "Flood in Myanmar", alertlevel: "Orange", country: "Myanmar", affectedcountries: [{ iso3: "MMR" }], url: { report: "https://gdacs.example" } } }] };
   const r2 = gdacs.parse(fake, config, meta);
   assert.equal(r2.values.events.length, 1);

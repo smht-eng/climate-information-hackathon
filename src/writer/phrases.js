@@ -20,6 +20,11 @@ export const LABELS = {
   gdacs_green: { en: "Disaster alert (green)", my: "ဘေးအန္တရာယ် သတိပေးချက် (အစိမ်း)" },
   gdacs_orange: { en: "Disaster alert (orange)", my: "ဘေးအန္တရာယ် သတိပေးချက် (လိမ္မော်)" },
   gdacs_red: { en: "Disaster alert (red)", my: "ဘေးအန္တရာယ် သတိပေးချက် (အနီ)" },
+  wind_damaging: { en: "Damaging wind", my: "ပြင်းထန်သော လေတိုက်ခတ်မှု" },
+  cyclone_green: { en: "Tropical storm (green alert)", my: "အပူပိုင်း မုန်တိုင်း (အစိမ်း)" },
+  cyclone_orange: { en: "Tropical cyclone (orange alert)", my: "အပူပိုင်း ဆိုင်ကလုန်း (လိမ္မော်)" },
+  cyclone_red: { en: "Tropical cyclone (red alert)", my: "အပူပိုင်း ဆိုင်ကလုန်း (အနီ)" },
+  tmd_warning: { en: "Thai Meteorological Department warning", my: "ထိုင်း မိုးလေဝသဌာန သတိပေးချက်" },
 };
 
 export const ACTIONS = {
@@ -47,6 +52,32 @@ export const ACTIONS = {
     en: "Follow updates from local leaders and relief groups.",
     my: "ဒေသခံ ခေါင်းဆောင်များနှင့် ကယ်ဆယ်ရေးအဖွဲ့များ၏ သတင်းကို စောင့်ကြည့်ပါ။",
   },
+  wind: {
+    en: "Tie down roofs, stay away from big trees and power lines, and bring in loose items.",
+    my: "အမိုးများကို ချည်ထားပါ၊ သစ်ပင်ကြီးနှင့် ဓာတ်ကြိုးများမှ ဝေးဝေးနေပါ၊ လွင့်နိုင်သော ပစ္စည်းများ သိမ်းပါ။",
+  },
+  cyclone: {
+    en: "Follow the storm's path, prepare food, water and documents, and know where you would shelter.",
+    my: "မုန်တိုင်းလမ်းကြောင်းကို စောင့်ကြည့်ပါ၊ စားနပ်ရိက္ခာ၊ ရေနှင့် စာရွက်စာတမ်းများ ပြင်ဆင်ထားပါ၊ ခိုလှုံမည့်နေရာ သိထားပါ။",
+  },
+  tmd_warning: {
+    en: "Travellers and traders crossing the Thai border should check conditions first.",
+    my: "ထိုင်းနယ်စပ် ဖြတ်ကူးမည့် ခရီးသွားနှင့် ကုန်သည်များ အခြေအနေကို ကြိုတင် စစ်ဆေးပါ။",
+  },
+};
+
+export const RIVER_STATUS = {
+  much_lower: { en: "much lower than usual", my: "ပုံမှန်ထက် အများကြီး နိမ့်" },
+  lower: { en: "lower than usual", my: "ပုံမှန်ထက် နိမ့်" },
+  normal: { en: "normal for the season", my: "ရာသီအလိုက် ပုံမှန်" },
+  higher: { en: "higher than usual", my: "ပုံမှန်ထက် မြင့်" },
+  much_higher: { en: "much higher than usual", my: "ပုံမှန်ထက် အများကြီး မြင့်" },
+};
+
+export const TREND = {
+  rising: { en: "rising", my: "မြင့်တက်လာ" },
+  falling: { en: "falling", my: "ကျဆင်းလာ" },
+  steady: { en: "steady", my: "တည်ငြိမ်" },
 };
 
 export const WORDS = {
@@ -58,4 +89,8 @@ export const WORDS = {
     my: "ယနေ့ မြန်မာ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်းအတွက် သတိပေးချက် မရှိပါ။",
   },
   more: { en: "more", my: "နောက်ထပ်" },
+  mekong: { en: "Mekong", my: "မဲခေါင်မြစ်" },
+  nearby: { en: "Nearby", my: "အနီးနားဒေသ" },
+  of_normal: { en: "of normal for this month", my: "ဤလ ပုံမှန်၏" },
+  km_from: { en: "km from", my: "ကီလိုမီတာ အကွာ" },
 };
