@@ -1,0 +1,269 @@
+{
+  "date": "2026-12-07",
+  "project": "Fork Transmission",
+  "status": "published",
+  "generated_at": "2026-12-07T05:18:08.928Z",
+  "edited_by_human": false,
+  "writer": "template",
+  "template_fallbacks": [],
+  "text": {
+    "en": {
+      "short": "No warnings today for northern and eastern Myanmar.",
+      "long": "No warnings today for northern and eastern Myanmar.\nHottest: Myawaddy 31°C.\nMost rain: Hpakant 4 mm.\nMekong: Golden Triangle 1308 m³/s, 106% of normal for this month (normal for the season), falling; Myanmar–Laos border 1139 m³/s, 110% of normal for this month (normal for the season), falling; Jinghong (China, upstream) 747 m³/s, 104% of normal for this month (normal for the season), steady."
+    },
+    "my": {
+      "short": "ယနေ့ မြန်မာ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်းအတွက် သတိပေးချက် မရှိပါ။",
+      "long": "ယနေ့ မြန်မာ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်းအတွက် သတိပေးချက် မရှိပါ။\nအပူဆုံး: မြဝတီ ၃၁°C။\nမိုးအများဆုံး: ဖားကန့် ၄ မီလီမီတာ။\nမဲခေါင်မြစ်: ရွှေတြိဂံ ၁၃၀၈ m³/s၊ ဤလ ပုံမှန်၏ ၁၀၆%၊ ရာသီအလိုက် ပုံမှန်၊ ကျဆင်းလာ၊ မြန်မာ-လာအို နယ်စပ် ၁၁၃၉ m³/s၊ ဤလ ပုံမှန်၏ ၁၁၀%၊ ရာသီအလိုက် ပုံမှန်၊ ကျဆင်းလာ၊ ကျိန်းဟုန် (တရုတ်၊ အထက်ပိုင်း) ၇၄၇ m³/s၊ ဤလ ပုံမှန်၏ ၁၀၄%၊ ရာသီအလိုက် ပုံမှန်၊ တည်ငြိမ်။"
+    }
+  },
+  "disclaimer": {
+    "en": "Automatically generated from the sources below. Check local conditions and trusted local leaders.",
+    "my": "အောက်ပါ ရင်းမြစ်များမှ အလိုအလျောက် ထုတ်ပြန်ထားပါသည်။ ဒေသတွင်း အခြေအနေနှင့် ယုံကြည်ရသော ဒေသခံ ခေါင်းဆောင်များထံ စစ်ဆေးပါ။"
+  },
+  "audio": {
+    "status": "not configured",
+    "path": null
+  },
+  "sources": [
+    {
+      "source_name": "Open-Meteo",
+      "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
+      "data_valid_time": "2026-12-07 to 2026-12-09",
+      "fetched_at": "2026-12-07T05:18:04.735Z"
+    },
+    {
+      "source_name": "Open-Meteo Global Flood API",
+      "dataset": "GloFAS v4 river discharge forecast (Copernicus Emergency Management Service)",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=25.325005%2C24.225006%2C25.975006%2C16.825005%2C16.725006%2C19.625%2C20.275002%2C20.825005%2C21.925003&longitude=97.375%2C97.17502%2C95.625%2C97.57501%2C98.475006%2C97.275024%2C100.125%2C100.525024%2C100.82501&daily=river_discharge%2Criver_discharge_max%2Criver_discharge_p75&forecast_days=7",
+      "data_valid_time": "2026-12-07 to 2026-12-13",
+      "fetched_at": "2026-12-07T05:18:04.766Z"
+    },
+    {
+      "source_name": "Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo",
+      "dataset": "CAMS global air quality forecast (PM2.5, US AQI)",
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&hourly=pm2_5%2Cus_aqi&timezone=Asia%2FYangon&forecast_days=2",
+      "data_valid_time": "2026-12-07 to 2026-12-08",
+      "fetched_at": "2026-12-07T05:18:04.767Z"
+    },
+    {
+      "source_name": "USGS Earthquake Hazards Program",
+      "dataset": "Real-time earthquake feed, M2.5+ past day",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+      "data_valid_time": "2026-12-07T05:17:11.000Z",
+      "fetched_at": "2026-12-07T05:18:04.768Z"
+    },
+    {
+      "source_name": "GDACS (UN / EU Joint Research Centre)",
+      "dataset": "Global Disaster Alert and Coordination System current events",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;DR;WF&alertlevel=green;orange;red",
+      "data_valid_time": "2026-12-07T05:18:04.769Z",
+      "fetched_at": "2026-12-07T05:18:04.769Z"
+    },
+    {
+      "source_name": "Thai Meteorological Department (TMD)",
+      "dataset": "7-day provincial forecast and weather warnings (cross-check for the Thai border)",
+      "url": "https://data.tmd.go.th/api/WeatherForecast7Days/V2/?uid=api&ukey=api12345",
+      "data_valid_time": "2026-12-07 to 2026-12-13",
+      "fetched_at": "2026-12-07T05:18:04.769Z"
+    },
+    {
+      "source_name": "Open-Meteo",
+      "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models, neighbouring areas",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=24.013%2C25.02%2C22.015%2C20.949%2C19.909%2C19.3%2C16.717%2C24.808%2C23.729%2C21.44&longitude=97.851%2C98.497%2C100.798%2C101.402%2C99.833%2C97.969%2C98.567%2C93.944%2C92.718%2C92.01&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
+      "data_valid_time": "2026-12-07 to 2026-12-09",
+      "fetched_at": "2026-12-07T05:18:04.770Z"
+    }
+  ],
+  "sources_unavailable": [],
+  "facts": {
+    "date": "2026-12-07",
+    "region_en": "northern and eastern Myanmar",
+    "region_my": "မြန်မာနိုင်ငံ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်း",
+    "hazards": [],
+    "overview": {
+      "hottest": {
+        "location": {
+          "id": "myawaddy",
+          "name_en": "Myawaddy",
+          "name_my": "မြဝတီ",
+          "state_en": "Kayin",
+          "state_my": "ကရင်"
+        },
+        "max_temp_c": 31
+      },
+      "wettest": {
+        "location": {
+          "id": "hpakant",
+          "name_en": "Hpakant",
+          "name_my": "ဖားကန့်",
+          "state_en": "Kachin",
+          "state_my": "ကချင်"
+        },
+        "rain_mm": 4
+      }
+    },
+    "regional": [],
+    "mekong": [
+      {
+        "location": {
+          "id": "mekong_golden_triangle",
+          "name_en": "Mekong at the Golden Triangle (near Tachileik)",
+          "name_my": "ရွှေတြိဂံ (တာချီလိတ် အနီး) မဲခေါင်မြစ်",
+          "state_en": "Eastern Shan",
+          "state_my": "ရှမ်းအရှေ့",
+          "short_en": "Golden Triangle",
+          "short_my": "ရွှေတြိဂံ"
+        },
+        "status": "normal",
+        "trend": "falling",
+        "values": {
+          "discharge_m3s": 1308,
+          "normal_m3s": 1229,
+          "percent_of_normal": 106
+        }
+      },
+      {
+        "location": {
+          "id": "mekong_xieng_kok",
+          "name_en": "Mekong on the Myanmar–Laos border (near Xieng Kok)",
+          "name_my": "မြန်မာ-လာအို နယ်စပ် (ရှဲန်ကော့ အနီး) မဲခေါင်မြစ်",
+          "state_en": "Eastern Shan",
+          "state_my": "ရှမ်းအရှေ့",
+          "short_en": "Myanmar–Laos border",
+          "short_my": "မြန်မာ-လာအို နယ်စပ်"
+        },
+        "status": "normal",
+        "trend": "falling",
+        "values": {
+          "discharge_m3s": 1139,
+          "normal_m3s": 1037,
+          "percent_of_normal": 110
+        }
+      },
+      {
+        "location": {
+          "id": "mekong_jinghong",
+          "name_en": "Mekong (Lancang) at Jinghong, China, upstream",
+          "name_my": "တရုတ်နိုင်ငံ ကျိန်းဟုန် (အထက်ပိုင်း) မဲခေါင်မြစ်",
+          "state_en": "Yunnan (China)",
+          "state_my": "ယူနန် (တရုတ်)",
+          "short_en": "Jinghong (China, upstream)",
+          "short_my": "ကျိန်းဟုန် (တရုတ်၊ အထက်ပိုင်း)"
+        },
+        "status": "normal",
+        "trend": "steady",
+        "values": {
+          "discharge_m3s": 747,
+          "normal_m3s": 715,
+          "percent_of_normal": 104
+        }
+      }
+    ],
+    "cross_checks": {
+      "tmd_border_forecast": [
+        {
+          "province": "Chiang Rai",
+          "next_to": "eastern Shan (Tachileik)",
+          "today": {
+            "date": "2026-12-07",
+            "tmax": 30,
+            "tmin": 16,
+            "rain_cover_pct": 0,
+            "description": "Partly Cloudy"
+          }
+        },
+        {
+          "province": "Mae Hong Son",
+          "next_to": "Kayah (Karenni)",
+          "today": {
+            "date": "2026-12-07",
+            "tmax": 31,
+            "tmin": 19,
+            "rain_cover_pct": 0,
+            "description": "Partly Cloudy"
+          }
+        },
+        {
+          "province": "Tak",
+          "next_to": "Kayin (Myawaddy)",
+          "today": {
+            "date": "2026-12-07",
+            "tmax": 34,
+            "tmin": 22,
+            "rain_cover_pct": 0,
+            "description": "Partly Cloudy"
+          }
+        }
+      ],
+      "tmd_warnings": []
+    },
+    "notes": [],
+    "sources_used": [
+      {
+        "id": "openmeteo_forecast",
+        "source_name": "Open-Meteo",
+        "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
+        "data_valid_time": "2026-12-07 to 2026-12-09",
+        "fetched_at": "2026-12-07T05:18:04.735Z",
+        "status": "ok"
+      },
+      {
+        "id": "openmeteo_flood",
+        "source_name": "Open-Meteo Global Flood API",
+        "dataset": "GloFAS v4 river discharge forecast (Copernicus Emergency Management Service)",
+        "url": "https://flood-api.open-meteo.com/v1/flood?latitude=25.325005%2C24.225006%2C25.975006%2C16.825005%2C16.725006%2C19.625%2C20.275002%2C20.825005%2C21.925003&longitude=97.375%2C97.17502%2C95.625%2C97.57501%2C98.475006%2C97.275024%2C100.125%2C100.525024%2C100.82501&daily=river_discharge%2Criver_discharge_max%2Criver_discharge_p75&forecast_days=7",
+        "data_valid_time": "2026-12-07 to 2026-12-13",
+        "fetched_at": "2026-12-07T05:18:04.766Z",
+        "status": "ok"
+      },
+      {
+        "id": "openmeteo_air",
+        "source_name": "Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo",
+        "dataset": "CAMS global air quality forecast (PM2.5, US AQI)",
+        "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&hourly=pm2_5%2Cus_aqi&timezone=Asia%2FYangon&forecast_days=2",
+        "data_valid_time": "2026-12-07 to 2026-12-08",
+        "fetched_at": "2026-12-07T05:18:04.767Z",
+        "status": "ok"
+      },
+      {
+        "id": "usgs",
+        "source_name": "USGS Earthquake Hazards Program",
+        "dataset": "Real-time earthquake feed, M2.5+ past day",
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+        "data_valid_time": "2026-12-07T05:17:11.000Z",
+        "fetched_at": "2026-12-07T05:18:04.768Z",
+        "status": "ok"
+      },
+      {
+        "id": "gdacs",
+        "source_name": "GDACS (UN / EU Joint Research Centre)",
+        "dataset": "Global Disaster Alert and Coordination System current events",
+        "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;DR;WF&alertlevel=green;orange;red",
+        "data_valid_time": "2026-12-07T05:18:04.769Z",
+        "fetched_at": "2026-12-07T05:18:04.769Z",
+        "status": "ok"
+      },
+      {
+        "id": "tmd",
+        "source_name": "Thai Meteorological Department (TMD)",
+        "dataset": "7-day provincial forecast and weather warnings (cross-check for the Thai border)",
+        "url": "https://data.tmd.go.th/api/WeatherForecast7Days/V2/?uid=api&ukey=api12345",
+        "data_valid_time": "2026-12-07 to 2026-12-13",
+        "fetched_at": "2026-12-07T05:18:04.769Z",
+        "status": "ok"
+      },
+      {
+        "id": "regional_forecast",
+        "source_name": "Open-Meteo",
+        "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models, neighbouring areas",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=24.013%2C25.02%2C22.015%2C20.949%2C19.909%2C19.3%2C16.717%2C24.808%2C23.729%2C21.44&longitude=97.851%2C98.497%2C100.798%2C101.402%2C99.833%2C97.969%2C98.567%2C93.944%2C92.718%2C92.01&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
+        "data_valid_time": "2026-12-07 to 2026-12-09",
+        "fetched_at": "2026-12-07T05:18:04.770Z",
+        "status": "ok"
+      }
+    ],
+    "sources_unavailable": []
+  }
+}
