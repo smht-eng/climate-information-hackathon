@@ -1,0 +1,419 @@
+{
+  "date": "2026-12-11",
+  "project": "Fork Transmission",
+  "status": "published",
+  "generated_at": "2026-12-11T12:53:44.350Z",
+  "edited_by_human": false,
+  "writer": "template",
+  "template_fallbacks": [],
+  "text": {
+    "en": {
+      "short": "Earthquake: Hkamti today. Check buildings for cracks before going back inside and expect aftershocks.",
+      "long": "Earthquake: Hkamti (magnitude 4.8, 298 km away, today). Check buildings for cracks before going back inside and expect aftershocks.\nMekong: Golden Triangle 1185 m³/s, 96% of normal for this month (normal for the season), falling; Myanmar–Laos border 1037 m³/s, 100% of normal for this month (normal for the season), steady; Jinghong (China, upstream) 699 m³/s, 98% of normal for this month (normal for the season), steady.\nNearby — Thai Meteorological Department warning: Variable weather in upper Thailand No.8 (345/2026); Variable weather in upper Thailand No.6 (343/2026); Variable weather in upper Thailand No.5 (342/2026); Variable weather in upper Thailand No.4 (341/2026); Variable weather in upper Thailand No.3 (340/2026); Variable weather in upper Thailand No.2 (339/2026); Variable weather in upper Thailand No.1 (338/2026). Travellers and traders crossing the Thai border should check conditions first."
+    },
+    "my": {
+      "short": "ငလျင်: ခန္တီး ယနေ့။ အဆောက်အအုံ အက်ကွဲမှု စစ်ဆေးပြီးမှ ပြန်ဝင်ပါ၊ နောက်ဆက်တွဲ ငလျင်များ ရှိနိုင်ပါသည်။",
+      "long": "ငလျင်: ခန္တီး (ပြင်းအား ၄.၈၊ ၂၉၈ ကီလိုမီတာ အကွာ၊ ယနေ့)။ အဆောက်အအုံ အက်ကွဲမှု စစ်ဆေးပြီးမှ ပြန်ဝင်ပါ၊ နောက်ဆက်တွဲ ငလျင်များ ရှိနိုင်ပါသည်။\nမဲခေါင်မြစ်: ရွှေတြိဂံ ၁၁၈၅ m³/s၊ ဤလ ပုံမှန်၏ ၉၆%၊ ရာသီအလိုက် ပုံမှန်၊ ကျဆင်းလာ၊ မြန်မာ-လာအို နယ်စပ် ၁၀၃၇ m³/s၊ ဤလ ပုံမှန်၏ ၁၀၀%၊ ရာသီအလိုက် ပုံမှန်၊ တည်ငြိမ်၊ ကျိန်းဟုန် (တရုတ်၊ အထက်ပိုင်း) ၆၉၉ m³/s၊ ဤလ ပုံမှန်၏ ၉၈%၊ ရာသီအလိုက် ပုံမှန်၊ တည်ငြိမ်။\nအနီးနားဒေသ — ထိုင်း မိုးလေဝသဌာန သတိပေးချက်: Variable weather in upper Thailand No.8 (345/2026)၊ Variable weather in upper Thailand No.6 (343/2026)၊ Variable weather in upper Thailand No.5 (342/2026)၊ Variable weather in upper Thailand No.4 (341/2026)၊ Variable weather in upper Thailand No.3 (340/2026)၊ Variable weather in upper Thailand No.2 (339/2026)၊ Variable weather in upper Thailand No.1 (338/2026)။ ထိုင်းနယ်စပ် ဖြတ်ကူးမည့် ခရီးသွားနှင့် ကုန်သည်များ အခြေအနေကို ကြိုတင် စစ်ဆေးပါ။"
+    }
+  },
+  "disclaimer": {
+    "en": "Automatically generated from the sources below. Check local conditions and trusted local leaders.",
+    "my": "အောက်ပါ ရင်းမြစ်များမှ အလိုအလျောက် ထုတ်ပြန်ထားပါသည်။ ဒေသတွင်း အခြေအနေနှင့် ယုံကြည်ရသော ဒေသခံ ခေါင်းဆောင်များထံ စစ်ဆေးပါ။"
+  },
+  "audio": {
+    "status": "not configured",
+    "path": null
+  },
+  "sources": [
+    {
+      "source_name": "Open-Meteo",
+      "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
+      "data_valid_time": "2026-12-11 to 2026-12-13",
+      "fetched_at": "2026-12-11T12:53:40.286Z"
+    },
+    {
+      "source_name": "Open-Meteo Global Flood API",
+      "dataset": "GloFAS v4 river discharge forecast (Copernicus Emergency Management Service)",
+      "url": "https://flood-api.open-meteo.com/v1/flood?latitude=25.325005%2C24.225006%2C25.975006%2C16.825005%2C16.725006%2C19.625%2C20.275002%2C20.825005%2C21.925003&longitude=97.375%2C97.17502%2C95.625%2C97.57501%2C98.475006%2C97.275024%2C100.125%2C100.525024%2C100.82501&daily=river_discharge%2Criver_discharge_max%2Criver_discharge_p75&forecast_days=7",
+      "data_valid_time": "2026-12-11 to 2026-12-17",
+      "fetched_at": "2026-12-11T12:53:40.317Z"
+    },
+    {
+      "source_name": "Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo",
+      "dataset": "CAMS global air quality forecast (PM2.5, US AQI)",
+      "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&hourly=pm2_5%2Cus_aqi&timezone=Asia%2FYangon&forecast_days=2",
+      "data_valid_time": "2026-12-11 to 2026-12-12",
+      "fetched_at": "2026-12-11T12:53:40.319Z"
+    },
+    {
+      "source_name": "USGS Earthquake Hazards Program",
+      "dataset": "Real-time earthquake feed, M2.5+ past day",
+      "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+      "data_valid_time": "2026-12-11T12:52:46.000Z",
+      "fetched_at": "2026-12-11T12:53:40.320Z"
+    },
+    {
+      "source_name": "GDACS (UN / EU Joint Research Centre)",
+      "dataset": "Global Disaster Alert and Coordination System current events",
+      "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;DR;WF&alertlevel=green;orange;red",
+      "data_valid_time": "2026-12-11T12:53:40.321Z",
+      "fetched_at": "2026-12-11T12:53:40.321Z"
+    },
+    {
+      "source_name": "Thai Meteorological Department (TMD)",
+      "dataset": "7-day provincial forecast and weather warnings (cross-check for the Thai border)",
+      "url": "https://data.tmd.go.th/api/WeatherForecast7Days/V2/?uid=api&ukey=api12345",
+      "data_valid_time": "2026-12-11 to 2026-12-17",
+      "fetched_at": "2026-12-11T12:53:40.322Z"
+    },
+    {
+      "source_name": "Open-Meteo",
+      "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models, neighbouring areas",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=24.013%2C25.02%2C22.015%2C20.949%2C19.909%2C19.3%2C16.717%2C24.808%2C23.729%2C21.44&longitude=97.851%2C98.497%2C100.798%2C101.402%2C99.833%2C97.969%2C98.567%2C93.944%2C92.718%2C92.01&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
+      "data_valid_time": "2026-12-11 to 2026-12-13",
+      "fetched_at": "2026-12-11T12:53:40.322Z"
+    }
+  ],
+  "sources_unavailable": [],
+  "facts": {
+    "date": "2026-12-11",
+    "region_en": "northern and eastern Myanmar",
+    "region_my": "မြန်မာနိုင်ငံ မြောက်ပိုင်းနှင့် အရှေ့ပိုင်း",
+    "hazards": [
+      {
+        "type": "earthquake",
+        "level": "earthquake",
+        "confidence": "high",
+        "day": "2026-12-11",
+        "location": {
+          "id": "hkamti",
+          "name_en": "Hkamti",
+          "name_my": "ခန္တီး",
+          "state_en": "Sagaing",
+          "state_my": "စစ်ကိုင်း"
+        },
+        "values": {
+          "magnitude": 4.8,
+          "distance_km": 298,
+          "depth_km": 10,
+          "time_utc": "2026-12-11T05:46:54.753Z"
+        },
+        "link": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5je",
+        "rank": 3
+      }
+    ],
+    "overview": {
+      "hottest": {
+        "location": {
+          "id": "myawaddy",
+          "name_en": "Myawaddy",
+          "name_my": "မြဝတီ",
+          "state_en": "Kayin",
+          "state_my": "ကရင်"
+        },
+        "max_temp_c": 32
+      },
+      "wettest": {
+        "location": {
+          "id": "muse",
+          "name_en": "Muse",
+          "name_my": "မူဆယ်",
+          "state_en": "Northern Shan",
+          "state_my": "ရှမ်းမြောက်"
+        },
+        "rain_mm": 0
+      }
+    },
+    "regional": [
+      {
+        "type": "tmd_warning",
+        "level": "tmd_warning",
+        "confidence": "high",
+        "day": "2026-12-11",
+        "location": null,
+        "values": {
+          "title": "Variable weather in upper Thailand No.8 (345/2026)",
+          "valid_until": "2026-12-11"
+        },
+        "link": "https://www.tmd.go.th/en/api/xml/storm-tracking",
+        "rank": 2
+      },
+      {
+        "type": "tmd_warning",
+        "level": "tmd_warning",
+        "confidence": "high",
+        "day": "2026-12-11",
+        "location": null,
+        "values": {
+          "title": "Variable weather in upper Thailand No.6 (343/2026)",
+          "valid_until": "2026-12-11"
+        },
+        "link": "https://www.tmd.go.th/en/api/xml/storm-tracking",
+        "rank": 2
+      },
+      {
+        "type": "tmd_warning",
+        "level": "tmd_warning",
+        "confidence": "high",
+        "day": "2026-12-11",
+        "location": null,
+        "values": {
+          "title": "Variable weather in upper Thailand No.5 (342/2026)",
+          "valid_until": "2026-12-11"
+        },
+        "link": "https://www.tmd.go.th/en/api/xml/storm-tracking",
+        "rank": 2
+      },
+      {
+        "type": "tmd_warning",
+        "level": "tmd_warning",
+        "confidence": "high",
+        "day": "2026-12-11",
+        "location": null,
+        "values": {
+          "title": "Variable weather in upper Thailand No.4 (341/2026)",
+          "valid_until": "2026-12-11"
+        },
+        "link": "https://www.tmd.go.th/en/api/xml/storm-tracking",
+        "rank": 2
+      },
+      {
+        "type": "tmd_warning",
+        "level": "tmd_warning",
+        "confidence": "high",
+        "day": "2026-12-11",
+        "location": null,
+        "values": {
+          "title": "Variable weather in upper Thailand No.3 (340/2026)",
+          "valid_until": "2026-12-11"
+        },
+        "link": "https://www.tmd.go.th/en/api/xml/storm-tracking",
+        "rank": 2
+      },
+      {
+        "type": "tmd_warning",
+        "level": "tmd_warning",
+        "confidence": "high",
+        "day": "2026-12-11",
+        "location": null,
+        "values": {
+          "title": "Variable weather in upper Thailand No.2 (339/2026)",
+          "valid_until": "2026-12-11"
+        },
+        "link": "https://www.tmd.go.th/en/api/xml/storm-tracking",
+        "rank": 2
+      },
+      {
+        "type": "tmd_warning",
+        "level": "tmd_warning",
+        "confidence": "high",
+        "day": "2026-12-11",
+        "location": null,
+        "values": {
+          "title": "Variable weather in upper Thailand No.1 (338/2026)",
+          "valid_until": "2026-12-11"
+        },
+        "link": "https://www.tmd.go.th/en/api/xml/storm-tracking",
+        "rank": 2
+      }
+    ],
+    "mekong": [
+      {
+        "location": {
+          "id": "mekong_golden_triangle",
+          "name_en": "Mekong at the Golden Triangle (near Tachileik)",
+          "name_my": "ရွှေတြိဂံ (တာချီလိတ် အနီး) မဲခေါင်မြစ်",
+          "state_en": "Eastern Shan",
+          "state_my": "ရှမ်းအရှေ့",
+          "short_en": "Golden Triangle",
+          "short_my": "ရွှေတြိဂံ"
+        },
+        "status": "normal",
+        "trend": "falling",
+        "values": {
+          "discharge_m3s": 1185,
+          "normal_m3s": 1229,
+          "percent_of_normal": 96
+        }
+      },
+      {
+        "location": {
+          "id": "mekong_xieng_kok",
+          "name_en": "Mekong on the Myanmar–Laos border (near Xieng Kok)",
+          "name_my": "မြန်မာ-လာအို နယ်စပ် (ရှဲန်ကော့ အနီး) မဲခေါင်မြစ်",
+          "state_en": "Eastern Shan",
+          "state_my": "ရှမ်းအရှေ့",
+          "short_en": "Myanmar–Laos border",
+          "short_my": "မြန်မာ-လာအို နယ်စပ်"
+        },
+        "status": "normal",
+        "trend": "steady",
+        "values": {
+          "discharge_m3s": 1037,
+          "normal_m3s": 1037,
+          "percent_of_normal": 100
+        }
+      },
+      {
+        "location": {
+          "id": "mekong_jinghong",
+          "name_en": "Mekong (Lancang) at Jinghong, China, upstream",
+          "name_my": "တရုတ်နိုင်ငံ ကျိန်းဟုန် (အထက်ပိုင်း) မဲခေါင်မြစ်",
+          "state_en": "Yunnan (China)",
+          "state_my": "ယူနန် (တရုတ်)",
+          "short_en": "Jinghong (China, upstream)",
+          "short_my": "ကျိန်းဟုန် (တရုတ်၊ အထက်ပိုင်း)"
+        },
+        "status": "normal",
+        "trend": "steady",
+        "values": {
+          "discharge_m3s": 699,
+          "normal_m3s": 715,
+          "percent_of_normal": 98
+        }
+      }
+    ],
+    "cross_checks": {
+      "tmd_border_forecast": [
+        {
+          "province": "Chiang Rai",
+          "next_to": "eastern Shan (Tachileik)",
+          "today": {
+            "date": "2026-12-11",
+            "tmax": 30,
+            "tmin": 15,
+            "rain_cover_pct": 0,
+            "description": "Rain"
+          }
+        },
+        {
+          "province": "Mae Hong Son",
+          "next_to": "Kayah (Karenni)",
+          "today": {
+            "date": "2026-12-11",
+            "tmax": 30,
+            "tmin": 15,
+            "rain_cover_pct": 0,
+            "description": "Rain"
+          }
+        },
+        {
+          "province": "Tak",
+          "next_to": "Kayin (Myawaddy)",
+          "today": {
+            "date": "2026-12-11",
+            "tmax": 36,
+            "tmin": 22,
+            "rain_cover_pct": 10,
+            "description": "Rain"
+          }
+        }
+      ],
+      "tmd_warnings": [
+        {
+          "title": "Variable weather in upper Thailand No.8 (345/2026)",
+          "description": "On 11 December 2026, variable weather is possible, followed by thundershowers and gusty winds over upper Thailand. People in the upper country should beware of severe conditions by keeping off outdoor places, big trees and unsecured billboards. Farmers should prevent for crop damage.",
+          "valid_until": "2026-12-11"
+        },
+        {
+          "title": "Variable weather in upper Thailand No.6 (343/2026)",
+          "description": "During 10-11 December 2026, variable weather are possible following with thundershowers and gust in the Northeast and the East for the first period then the rest regions. People in the upper country should beware of severe conditions by keeping off outdoor places, big trees and unsecured billboards. Farmers should prevent for crop damage.",
+          "valid_until": "2026-12-11"
+        },
+        {
+          "title": "Variable weather in upper Thailand No.5 (342/2026)",
+          "description": "During 9-11 December 2026, variable weather are possible following with thundershowers and gust in the Northeast and the East for the first period then the rest regions. People in the upper country should beware of severe conditions by keeping off outdoor places, big trees and unsecured billboards. Farmers should prevent for crop damage.",
+          "valid_until": "2026-12-11"
+        },
+        {
+          "title": "Variable weather in upper Thailand No.4 (341/2026)",
+          "description": "During 9-11 December 2026, variable weather are possible following with thundershowers and gust in the Northeast and the East for the first period then the rest regions.",
+          "valid_until": "2026-12-11"
+        },
+        {
+          "title": "Variable weather in upper Thailand No.3 (340/2026)",
+          "description": "During 9-11 December 2026, variable weather are possible following with thundershowers and gust in the Northeast and the East for the first period then the rest regions.",
+          "valid_until": "2026-12-11"
+        },
+        {
+          "title": "Variable weather in upper Thailand No.2 (339/2026)",
+          "description": "During 9–11 December 2026, variable weather are possible following with thundershowers and gust in the Northeast and the East for the first period then the rest regions. People in the upper country should beware of severe conditions by keeping off outdoor places, big trees and unsecured billboards. Farmers should prevent for crop damage.",
+          "valid_until": "2026-12-11"
+        },
+        {
+          "title": "Variable weather in upper Thailand No.1 (338/2026)",
+          "description": "During 9–11 December 2026, variable weather are possible following with thundershowers and gust in the Northeast and the East for the first period then the rest regions.",
+          "valid_until": "2026-12-11"
+        }
+      ]
+    },
+    "notes": [],
+    "sources_used": [
+      {
+        "id": "openmeteo_forecast",
+        "source_name": "Open-Meteo",
+        "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
+        "data_valid_time": "2026-12-11 to 2026-12-13",
+        "fetched_at": "2026-12-11T12:53:40.286Z",
+        "status": "ok"
+      },
+      {
+        "id": "openmeteo_flood",
+        "source_name": "Open-Meteo Global Flood API",
+        "dataset": "GloFAS v4 river discharge forecast (Copernicus Emergency Management Service)",
+        "url": "https://flood-api.open-meteo.com/v1/flood?latitude=25.325005%2C24.225006%2C25.975006%2C16.825005%2C16.725006%2C19.625%2C20.275002%2C20.825005%2C21.925003&longitude=97.375%2C97.17502%2C95.625%2C97.57501%2C98.475006%2C97.275024%2C100.125%2C100.525024%2C100.82501&daily=river_discharge%2Criver_discharge_max%2Criver_discharge_p75&forecast_days=7",
+        "data_valid_time": "2026-12-11 to 2026-12-17",
+        "fetched_at": "2026-12-11T12:53:40.317Z",
+        "status": "ok"
+      },
+      {
+        "id": "openmeteo_air",
+        "source_name": "Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo",
+        "dataset": "CAMS global air quality forecast (PM2.5, US AQI)",
+        "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&hourly=pm2_5%2Cus_aqi&timezone=Asia%2FYangon&forecast_days=2",
+        "data_valid_time": "2026-12-11 to 2026-12-12",
+        "fetched_at": "2026-12-11T12:53:40.319Z",
+        "status": "ok"
+      },
+      {
+        "id": "usgs",
+        "source_name": "USGS Earthquake Hazards Program",
+        "dataset": "Real-time earthquake feed, M2.5+ past day",
+        "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
+        "data_valid_time": "2026-12-11T12:52:46.000Z",
+        "fetched_at": "2026-12-11T12:53:40.320Z",
+        "status": "ok"
+      },
+      {
+        "id": "gdacs",
+        "source_name": "GDACS (UN / EU Joint Research Centre)",
+        "dataset": "Global Disaster Alert and Coordination System current events",
+        "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;DR;WF&alertlevel=green;orange;red",
+        "data_valid_time": "2026-12-11T12:53:40.321Z",
+        "fetched_at": "2026-12-11T12:53:40.321Z",
+        "status": "ok"
+      },
+      {
+        "id": "tmd",
+        "source_name": "Thai Meteorological Department (TMD)",
+        "dataset": "7-day provincial forecast and weather warnings (cross-check for the Thai border)",
+        "url": "https://data.tmd.go.th/api/WeatherForecast7Days/V2/?uid=api&ukey=api12345",
+        "data_valid_time": "2026-12-11 to 2026-12-17",
+        "fetched_at": "2026-12-11T12:53:40.322Z",
+        "status": "ok"
+      },
+      {
+        "id": "regional_forecast",
+        "source_name": "Open-Meteo",
+        "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models, neighbouring areas",
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=24.013%2C25.02%2C22.015%2C20.949%2C19.909%2C19.3%2C16.717%2C24.808%2C23.729%2C21.44&longitude=97.851%2C98.497%2C100.798%2C101.402%2C99.833%2C97.969%2C98.567%2C93.944%2C92.718%2C92.01&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
+        "data_valid_time": "2026-12-11 to 2026-12-13",
+        "fetched_at": "2026-12-11T12:53:40.322Z",
+        "status": "ok"
+      }
+    ],
+    "sources_unavailable": []
+  }
+}
