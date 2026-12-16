@@ -2,18 +2,18 @@
   "date": "2026-12-16",
   "project": "Fork Transmission",
   "status": "published",
-  "generated_at": "2026-12-15T17:42:40.683Z",
+  "generated_at": "2026-12-16T10:37:51.406Z",
   "edited_by_human": false,
   "writer": "template",
   "template_fallbacks": [],
   "text": {
     "en": {
       "short": "Possible heat wave: Myawaddy today. Drink water often, rest in the shade and avoid hard work in the middle of the day.",
-      "long": "Possible heat wave: Myawaddy (max 32°C, 3°C above normal, today). Drink water often, rest in the shade and avoid hard work in the middle of the day.\nMekong: Golden Triangle 1281 m³/s, 104% of normal for this month (normal for the season), steady; Myanmar–Laos border 1188 m³/s, 115% of normal for this month (normal for the season), steady; Jinghong (China, upstream) 961 m³/s, 134% of normal for this month (higher than usual), steady."
+      "long": "Possible heat wave: Myawaddy (max 32°C, 2°C above normal, today). Drink water often, rest in the shade and avoid hard work in the middle of the day.\nMekong: Golden Triangle 1281 m³/s, 104% of normal for this month (normal for the season), steady; Myanmar–Laos border 1188 m³/s, 115% of normal for this month (normal for the season), steady; Jinghong (China, upstream) 961 m³/s, 134% of normal for this month (higher than usual), steady.\nNearby — Thai Meteorological Department warning: Cool to cold in Thailand and Strong wind – waves in the Gulf. (Effect until 20-24 December 2026) No.1 (347/2026). Travellers and traders crossing the Thai border should check conditions first."
     },
     "my": {
       "short": "အပူလှိုင်း ဖြစ်နိုင်ခြေ: မြဝတီ ယနေ့။ ရေ မကြာခဏ သောက်ပါ၊ အရိပ်တွင် နားပါ၊ နေ့လယ်ခင်း အလုပ်ကြမ်း ရှောင်ပါ။",
-      "long": "အပူလှိုင်း ဖြစ်နိုင်ခြေ: မြဝတီ (အမြင့်ဆုံး ၃၂°C၊ ပုံမှန်ထက် ၃°C ပိုပူ၊ ယနေ့)။ ရေ မကြာခဏ သောက်ပါ၊ အရိပ်တွင် နားပါ၊ နေ့လယ်ခင်း အလုပ်ကြမ်း ရှောင်ပါ။\nမဲခေါင်မြစ်: ရွှေတြိဂံ ၁၂၈၁ m³/s၊ ဤလ ပုံမှန်၏ ၁၀၄%၊ ရာသီအလိုက် ပုံမှန်၊ တည်ငြိမ်၊ မြန်မာ-လာအို နယ်စပ် ၁၁၈၈ m³/s၊ ဤလ ပုံမှန်၏ ၁၁၅%၊ ရာသီအလိုက် ပုံမှန်၊ တည်ငြိမ်၊ ကျိန်းဟုန် (တရုတ်၊ အထက်ပိုင်း) ၉၆၁ m³/s၊ ဤလ ပုံမှန်၏ ၁၃၄%၊ ပုံမှန်ထက် မြင့်၊ တည်ငြိမ်။"
+      "long": "အပူလှိုင်း ဖြစ်နိုင်ခြေ: မြဝတီ (အမြင့်ဆုံး ၃၂°C၊ ပုံမှန်ထက် ၂°C ပိုပူ၊ ယနေ့)။ ရေ မကြာခဏ သောက်ပါ၊ အရိပ်တွင် နားပါ၊ နေ့လယ်ခင်း အလုပ်ကြမ်း ရှောင်ပါ။\nမဲခေါင်မြစ်: ရွှေတြိဂံ ၁၂၈၁ m³/s၊ ဤလ ပုံမှန်၏ ၁၀၄%၊ ရာသီအလိုက် ပုံမှန်၊ တည်ငြိမ်၊ မြန်မာ-လာအို နယ်စပ် ၁၁၈၈ m³/s၊ ဤလ ပုံမှန်၏ ၁၁၅%၊ ရာသီအလိုက် ပုံမှန်၊ တည်ငြိမ်၊ ကျိန်းဟုန် (တရုတ်၊ အထက်ပိုင်း) ၉၆၁ m³/s၊ ဤလ ပုံမှန်၏ ၁၃၄%၊ ပုံမှန်ထက် မြင့်၊ တည်ငြိမ်။\nအနီးနားဒေသ — ထိုင်း မိုးလေဝသဌာန သတိပေးချက်: Cool to cold in Thailand and Strong wind – waves in the Gulf. (Effect until 20-24 December 2026) No.1 (347/2026)။ ထိုင်းနယ်စပ် ဖြတ်ကူးမည့် ခရီးသွားနှင့် ကုန်သည်များ အခြေအနေကို ကြိုတင် စစ်ဆေးပါ။"
     }
   },
   "disclaimer": {
@@ -29,50 +29,50 @@
       "source_name": "Open-Meteo",
       "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models",
       "url": "https://api.open-meteo.com/v1/forecast?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
-      "data_valid_time": "2026-12-15 to 2026-12-17",
-      "fetched_at": "2026-12-15T17:42:16.022Z"
+      "data_valid_time": "2026-12-16 to 2026-12-18",
+      "fetched_at": "2026-12-16T10:37:34.880Z"
     },
     {
       "source_name": "Open-Meteo Global Flood API",
       "dataset": "GloFAS v4 river discharge forecast (Copernicus Emergency Management Service)",
       "url": "https://flood-api.open-meteo.com/v1/flood?latitude=25.325005%2C24.225006%2C25.975006%2C16.825005%2C16.725006%2C19.625%2C20.275002%2C20.825005%2C21.925003&longitude=97.375%2C97.17502%2C95.625%2C97.57501%2C98.475006%2C97.275024%2C100.125%2C100.525024%2C100.82501&daily=river_discharge%2Criver_discharge_max%2Criver_discharge_p75&forecast_days=7",
-      "data_valid_time": "2026-12-15 to 2026-12-21",
-      "fetched_at": "2026-12-15T17:42:16.066Z"
+      "data_valid_time": "2026-12-16 to 2026-12-22",
+      "fetched_at": "2026-12-16T10:37:34.916Z"
     },
     {
       "source_name": "Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo",
       "dataset": "CAMS global air quality forecast (PM2.5, US AQI)",
       "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&hourly=pm2_5%2Cus_aqi&timezone=Asia%2FYangon&forecast_days=2",
-      "data_valid_time": "2026-12-15 to 2026-12-16",
-      "fetched_at": "2026-12-15T17:42:16.067Z"
+      "data_valid_time": "2026-12-16 to 2026-12-17",
+      "fetched_at": "2026-12-16T10:37:34.918Z"
     },
     {
       "source_name": "USGS Earthquake Hazards Program",
       "dataset": "Real-time earthquake feed, M2.5+ past day",
       "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
-      "data_valid_time": "2026-12-15T17:41:30.000Z",
-      "fetched_at": "2026-12-15T17:42:16.069Z"
+      "data_valid_time": "2026-12-16T10:36:44.000Z",
+      "fetched_at": "2026-12-16T10:37:34.919Z"
     },
     {
       "source_name": "GDACS (UN / EU Joint Research Centre)",
       "dataset": "Global Disaster Alert and Coordination System current events",
       "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;DR;WF&alertlevel=green;orange;red",
-      "data_valid_time": "2026-12-15T17:42:16.070Z",
-      "fetched_at": "2026-12-15T17:42:16.070Z"
+      "data_valid_time": "2026-12-16T10:37:34.920Z",
+      "fetched_at": "2026-12-16T10:37:34.920Z"
     },
     {
       "source_name": "Thai Meteorological Department (TMD)",
       "dataset": "7-day provincial forecast and weather warnings (cross-check for the Thai border)",
       "url": "https://data.tmd.go.th/api/WeatherForecast7Days/V2/?uid=api&ukey=api12345",
-      "data_valid_time": "2026-12-16 to 2026-12-21",
-      "fetched_at": "2026-12-15T17:42:16.071Z"
+      "data_valid_time": "2026-12-16 to 2026-12-22",
+      "fetched_at": "2026-12-16T10:37:34.922Z"
     },
     {
       "source_name": "Open-Meteo",
       "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models, neighbouring areas",
       "url": "https://api.open-meteo.com/v1/forecast?latitude=24.013%2C25.02%2C22.015%2C20.949%2C19.909%2C19.3%2C16.717%2C24.808%2C23.729%2C21.44&longitude=97.851%2C98.497%2C100.798%2C101.402%2C99.833%2C97.969%2C98.567%2C93.944%2C92.718%2C92.01&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
-      "data_valid_time": "2026-12-15 to 2026-12-17",
-      "fetched_at": "2026-12-15T17:42:16.072Z"
+      "data_valid_time": "2026-12-16 to 2026-12-18",
+      "fetched_at": "2026-12-16T10:37:34.923Z"
     }
   ],
   "sources_unavailable": [],
@@ -96,7 +96,7 @@
         "values": {
           "max_temp_c": 32,
           "normal_max_c": 30,
-          "above_normal_c": 3,
+          "above_normal_c": 2,
           "days": 3
         },
         "model": "gfs_seamless",
@@ -116,16 +116,30 @@
       },
       "wettest": {
         "location": {
-          "id": "lashio",
-          "name_en": "Lashio",
-          "name_my": "လားရှိုး",
-          "state_en": "Northern Shan",
-          "state_my": "ရှမ်းမြောက်"
+          "id": "tachileik",
+          "name_en": "Tachileik",
+          "name_my": "တာချီလိတ်",
+          "state_en": "Eastern Shan",
+          "state_my": "ရှမ်းအရှေ့"
         },
-        "rain_mm": 0
+        "rain_mm": 1
       }
     },
-    "regional": [],
+    "regional": [
+      {
+        "type": "tmd_warning",
+        "level": "tmd_warning",
+        "confidence": "high",
+        "day": "2026-12-16",
+        "location": null,
+        "values": {
+          "title": "Cool to cold in Thailand and Strong wind – waves in the Gulf. (Effect until 20-24 December 2026) No.1 (347/2026)",
+          "valid_until": "2026-12-24"
+        },
+        "link": "https://www.tmd.go.th/en/api/xml/storm-tracking",
+        "rank": 2
+      }
+    ],
     "mekong": [
       {
         "location": {
@@ -189,9 +203,9 @@
           "next_to": "eastern Shan (Tachileik)",
           "today": {
             "date": "2026-12-16",
-            "tmax": 30,
-            "tmin": 16,
-            "rain_cover_pct": 20,
+            "tmax": 32,
+            "tmin": 17,
+            "rain_cover_pct": 10,
             "description": "Rain"
           }
         },
@@ -200,8 +214,8 @@
           "next_to": "Kayah (Karenni)",
           "today": {
             "date": "2026-12-16",
-            "tmax": 31,
-            "tmin": 15,
+            "tmax": 32,
+            "tmin": 17,
             "rain_cover_pct": 10,
             "description": "Rain"
           }
@@ -211,14 +225,20 @@
           "next_to": "Kayin (Myawaddy)",
           "today": {
             "date": "2026-12-16",
-            "tmax": 36,
-            "tmin": 23,
+            "tmax": 35,
+            "tmin": 24,
             "rain_cover_pct": 10,
             "description": "Rain"
           }
         }
       ],
-      "tmd_warnings": []
+      "tmd_warnings": [
+        {
+          "title": "Cool to cold in Thailand and Strong wind – waves in the Gulf. (Effect until 20-24 December 2026) No.1 (347/2026)",
+          "description": "During 20-24 Dec 2026, another strong high-pressure system from China will extend to cover the upper Thailand. Cold weather with windy will be in the upper country and isolated rain on early period then dropped in temperature afterward. The Northeast will 4-6 °C drop in temperature while 2-5 °C drop in temperature for the North, the Central, the East, and Bangkok Metropolitan Administration. People should keep healthy due to rapid change of weather, and beware of fire hazard occurrence during dry air and windy condition.",
+          "valid_until": "2026-12-24"
+        }
+      ]
     },
     "notes": [],
     "sources_used": [
@@ -227,8 +247,8 @@
         "source_name": "Open-Meteo",
         "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models",
         "url": "https://api.open-meteo.com/v1/forecast?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
-        "data_valid_time": "2026-12-15 to 2026-12-17",
-        "fetched_at": "2026-12-15T17:42:16.022Z",
+        "data_valid_time": "2026-12-16 to 2026-12-18",
+        "fetched_at": "2026-12-16T10:37:34.880Z",
         "status": "ok"
       },
       {
@@ -236,8 +256,8 @@
         "source_name": "Open-Meteo Global Flood API",
         "dataset": "GloFAS v4 river discharge forecast (Copernicus Emergency Management Service)",
         "url": "https://flood-api.open-meteo.com/v1/flood?latitude=25.325005%2C24.225006%2C25.975006%2C16.825005%2C16.725006%2C19.625%2C20.275002%2C20.825005%2C21.925003&longitude=97.375%2C97.17502%2C95.625%2C97.57501%2C98.475006%2C97.275024%2C100.125%2C100.525024%2C100.82501&daily=river_discharge%2Criver_discharge_max%2Criver_discharge_p75&forecast_days=7",
-        "data_valid_time": "2026-12-15 to 2026-12-21",
-        "fetched_at": "2026-12-15T17:42:16.066Z",
+        "data_valid_time": "2026-12-16 to 2026-12-22",
+        "fetched_at": "2026-12-16T10:37:34.916Z",
         "status": "ok"
       },
       {
@@ -245,8 +265,8 @@
         "source_name": "Copernicus Atmosphere Monitoring Service (CAMS) via Open-Meteo",
         "dataset": "CAMS global air quality forecast (PM2.5, US AQI)",
         "url": "https://air-quality-api.open-meteo.com/v1/air-quality?latitude=25.3833%2C24.2526%2C27.3526%2C25.6138%2C25.99%2C22.9359%2C23.9974%2C20.7892%2C21.2915%2C20.4475%2C19.678%2C19.5498%2C16.8895%2C16.6891&longitude=97.3964%2C97.2336%2C97.4004%2C96.3148%2C95.69%2C97.7498%2C97.9011%2C97.0378%2C99.6041%2C99.8808%2C97.2098%2C97.156%2C97.6348%2C98.5089&hourly=pm2_5%2Cus_aqi&timezone=Asia%2FYangon&forecast_days=2",
-        "data_valid_time": "2026-12-15 to 2026-12-16",
-        "fetched_at": "2026-12-15T17:42:16.067Z",
+        "data_valid_time": "2026-12-16 to 2026-12-17",
+        "fetched_at": "2026-12-16T10:37:34.918Z",
         "status": "ok"
       },
       {
@@ -254,8 +274,8 @@
         "source_name": "USGS Earthquake Hazards Program",
         "dataset": "Real-time earthquake feed, M2.5+ past day",
         "url": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson",
-        "data_valid_time": "2026-12-15T17:41:30.000Z",
-        "fetched_at": "2026-12-15T17:42:16.069Z",
+        "data_valid_time": "2026-12-16T10:36:44.000Z",
+        "fetched_at": "2026-12-16T10:37:34.919Z",
         "status": "ok"
       },
       {
@@ -263,8 +283,8 @@
         "source_name": "GDACS (UN / EU Joint Research Centre)",
         "dataset": "Global Disaster Alert and Coordination System current events",
         "url": "https://www.gdacs.org/gdacsapi/api/events/geteventlist/SEARCH?eventlist=EQ;TC;FL;DR;WF&alertlevel=green;orange;red",
-        "data_valid_time": "2026-12-15T17:42:16.070Z",
-        "fetched_at": "2026-12-15T17:42:16.070Z",
+        "data_valid_time": "2026-12-16T10:37:34.920Z",
+        "fetched_at": "2026-12-16T10:37:34.920Z",
         "status": "ok"
       },
       {
@@ -272,8 +292,8 @@
         "source_name": "Thai Meteorological Department (TMD)",
         "dataset": "7-day provincial forecast and weather warnings (cross-check for the Thai border)",
         "url": "https://data.tmd.go.th/api/WeatherForecast7Days/V2/?uid=api&ukey=api12345",
-        "data_valid_time": "2026-12-16 to 2026-12-21",
-        "fetched_at": "2026-12-15T17:42:16.071Z",
+        "data_valid_time": "2026-12-16 to 2026-12-22",
+        "fetched_at": "2026-12-16T10:37:34.922Z",
         "status": "ok"
       },
       {
@@ -281,8 +301,8 @@
         "source_name": "Open-Meteo",
         "dataset": "Weather forecast, ECMWF IFS and NOAA GFS models, neighbouring areas",
         "url": "https://api.open-meteo.com/v1/forecast?latitude=24.013%2C25.02%2C22.015%2C20.949%2C19.909%2C19.3%2C16.717%2C24.808%2C23.729%2C21.44&longitude=97.851%2C98.497%2C100.798%2C101.402%2C99.833%2C97.969%2C98.567%2C93.944%2C92.718%2C92.01&daily=temperature_2m_max%2Ctemperature_2m_min%2Capparent_temperature_max%2Cprecipitation_sum%2Cprecipitation_probability_max%2Cwind_gusts_10m_max&models=ecmwf_ifs025%2Cgfs_seamless&timezone=Asia%2FYangon&forecast_days=3",
-        "data_valid_time": "2026-12-15 to 2026-12-17",
-        "fetched_at": "2026-12-15T17:42:16.072Z",
+        "data_valid_time": "2026-12-16 to 2026-12-18",
+        "fetched_at": "2026-12-16T10:37:34.923Z",
         "status": "ok"
       }
     ],
